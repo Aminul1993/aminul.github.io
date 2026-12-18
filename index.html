@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aminul Islam — Senior Software Engineer &amp; AI Architect</title>
+<meta name="description" content="Aminul Islam is a Senior Software Engineer with 10+ years of experience turning complex enterprise workflows, documents and large-scale data into production AI products: LangGraph agents, RAG, OCR pipelines and data platforms.">
+<meta name="author" content="Aminul Islam">
+<meta name="theme-color" content="#0d1014">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aminul Islam — Senior Software Engineer &amp; AI Architect">
+<meta property="og:description" content="Over 10 years of experience turning complex enterprise workflows, documents, and large-scale data into production AI products.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1014'/%3E%3Cpath d='M12 48 25 16h2l13 32M17.5 37h17M50 16v32' fill='none' stroke='%235eead4' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aminul Islam","jobTitle":"Senior Software Engineer & AI Architect","email":"mailto:skaminulislam1993@gmail.com","sameAs":["https://github.com/Aminul1993","https://www.linkedin.com/in/sk-aminul-islam-60300165"],"knowsAbout":["LangGraph","Retrieval-augmented generation","Model Context Protocol","FastAPI","Django","PostgreSQL","pgvector","Polars","PySpark","Kafka"]}</script>
+<style>
+/* ==========================================================================
+   Tokens
+   ========================================================================== */
+:root{
+  --bg:#0d1014; --bg-2:#10141a; --surface:#151a21; --surface-2:#1a2028; --surface-3:#212833;
+  --line:#252c36; --line-2:#323b48;
+  --text:#e8ecf1; --text-2:#c5cdd8; --muted:#9aa5b4; --faint:#7d8898;
+  --accent:#5eead4; --accent-hi:#8af3e2; --accent-ink:#04211c;
+  --amber:#fbbf24; --violet:#c4b5fd; --sky:#7dd3fc; --rose:#fda4af; --slate:#94a3b8;
+  --radius:14px;
+  --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Code","JetBrains Mono","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --header-h:64px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px);-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body.modal-open{overflow:hidden}
+[hidden]{display:none!important}
+a{color:inherit}
+p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+::selection{background:rgba(94,234,212,.28);color:#fff}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;left:16px;top:-64px;z-index:200;background:var(--accent);color:var(--accent-ink);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+.wrap{width:min(1200px,100% - 2*clamp(16px,4vw,40px));margin-inline:auto}
+.mono{font-family:var(--mono)}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:middle}
+.ico.fill{fill:currentColor;stroke:none}
+.print-only{display:none}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:10px 18px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);font:600 .95rem/1.2 var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s var(--ease),background-color .2s,border-color .2s,color .2s}
+.btn:hover{border-color:var(--slate);background:var(--surface-2)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:var(--accent-hi);border-color:var(--accent-hi)}
+.btn-ghost{background:transparent}
+.btn-sm{min-height:40px;padding:8px 14px;font-size:.88rem;border-radius:9px;gap:8px}
+.btn-sm .ico{width:16px;height:16px}
+.btn-inspect{border-color:rgba(94,234,212,.38);color:var(--accent);background:rgba(94,234,212,.06)}
+.btn-inspect:hover{background:rgba(94,234,212,.13);border-color:var(--accent);color:var(--accent-hi)}
+.icon-btn{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--text);cursor:pointer;transition:background-color .2s,border-color .2s}
+.icon-btn:hover{background:var(--surface-2);border-color:var(--slate)}
+.link-ext{display:inline-flex;align-items:center;gap:4px;font-size:.88rem;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-2);padding:2px 0;transition:color .2s,border-color .2s}
+.link-ext:hover{color:var(--text);border-color:var(--accent)}
+.link-ext .ico{width:14px;height:14px}
+
+/* ==========================================================================
+   Header / navigation
+   ========================================================================== */
+.site-header{position:sticky;top:0;z-index:50;height:var(--header-h);background:rgba(13,16,20,.74);-webkit-backdrop-filter:saturate(140%) blur(12px);backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid transparent;transition:border-color .25s,background-color .25s}
+.site-header.scrolled{border-bottom-color:var(--line);background:rgba(13,16,20,.92)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:100%}
+.brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;border-radius:8px}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface);font:700 .8rem/1 var(--mono);color:var(--accent)}
+.brand-name{font:500 .9rem/1 var(--mono);color:var(--muted)}
+.brand-name b{color:var(--text);font-weight:600}
+.nav-menu{display:flex;align-items:center;gap:14px}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
+.nav-links a{position:relative;display:block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:.93rem;font-weight:500;transition:color .2s,background-color .2s}
+.nav-links a:hover{color:var(--text);background:var(--surface)}
+.nav-links a::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav-links a[aria-current]{color:var(--text)}
+.nav-links a[aria-current]::after{transform:scaleX(1)}
+.nav-toggle{display:none}
+@media (max-width:820px){
+  .nav-toggle{display:inline-grid}
+  .nav-menu{position:absolute;top:var(--header-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:10px;padding:10px clamp(16px,4vw,40px) 18px;background:rgba(13,16,20,.98);border-bottom:1px solid var(--line);display:none}
+  .site-header.nav-open .nav-menu{display:flex}
+  .nav-links{flex-direction:column;align-items:stretch}
+  .nav-links a{padding:13px 14px;font-size:1rem}
+  .nav-links a::after{left:0;right:auto;top:12px;bottom:12px;width:2px;height:auto;transform:scaleY(0);transform-origin:top}
+  .nav-links a[aria-current]::after{transform:scaleY(1)}
+  .nav-menu .btn{width:100%}
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(48px,8vw,104px) clamp(56px,8vw,96px)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(148,163,184,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.07) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 75% 70% at 72% 30%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse 75% 70% at 72% 30%,#000 25%,transparent 75%)}
+.hero::after{content:"";position:absolute;z-index:-1;width:620px;height:620px;right:-160px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(94,234,212,.13),transparent 65%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(36px,5vw,64px);align-items:center}
+.hero h1{margin:0;font:700 clamp(2.7rem,6.6vw,5.1rem)/1.0 var(--display);letter-spacing:-.04em}
+.h1-role{display:block;margin-top:16px;font-size:clamp(1.2rem,2.5vw,1.9rem);line-height:1.25;letter-spacing:-.02em;font-weight:500;color:var(--muted)}
+.h1-role .dash{color:var(--accent)}
+.hero .lede{margin-top:24px;max-width:44ch;font-size:clamp(1.05rem,1.6vw,1.2rem);line-height:1.6;color:var(--text-2)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.cta-note{margin-top:12px;font:.8rem/1.5 var(--mono);color:var(--faint)}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:48px 0 0;border-top:1px solid var(--line)}
+.proof div{padding:18px 16px 0 0}
+.proof dt{font:600 clamp(1.35rem,2.4vw,1.75rem)/1.1 var(--mono);color:var(--text);letter-spacing:-.02em}
+.proof dt span{color:var(--accent)}
+.proof dd{margin:6px 0 0;font-size:.84rem;line-height:1.45;color:var(--muted)}
+.term{margin:0;border:1px solid var(--line-2);border-radius:var(--radius);background:linear-gradient(180deg,#121820,#0d1217);box-shadow:0 30px 80px -30px rgba(0,0,0,.75);overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font:500 .76rem/1 var(--mono);color:var(--faint)}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:#2a323d}
+.term-bar span{margin-left:8px}
+.term pre{margin:0;padding:20px 20px 22px;font:400 .84rem/1.75 var(--mono);color:var(--text-2);white-space:pre-wrap;overflow-wrap:anywhere}
+.tk-p{color:var(--accent)} .tk-c{color:var(--faint)} .tk-k{color:var(--sky)} .tk-s{color:#e9d5ff} .tk-n{color:var(--amber)}
+.cursor{display:inline-block;width:.6em;height:1.15em;margin-left:2px;background:var(--accent);vertical-align:-.22em;animation:blink 1.1s steps(1) infinite}
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .proof{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cta-row .btn{flex:1 1 100%}
+  .term pre{font-size:.78rem;padding:16px}
+}
+
+/* ==========================================================================
+   Sections
+   ========================================================================== */
+.section{padding-block:clamp(64px,10vw,120px);border-top:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px 56px;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.kicker{display:flex;align-items:center;gap:12px;margin:0 0 16px;font:500 .78rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.kicker::after{content:"";width:48px;height:1px;background:var(--line-2)}
+.section h2{margin:0;font:700 clamp(1.9rem,3.8vw,2.85rem)/1.08 var(--display);letter-spacing:-.03em}
+.section-lede{max-width:54ch;color:var(--muted);font-size:1.04rem}
+@media (max-width:860px){.section-head{grid-template-columns:1fr}}
+
+/* Skills matrix */
+.matrix{border-top:1px solid var(--line)}
+.matrix-row{display:grid;grid-template-columns:minmax(200px,290px) minmax(0,1fr);gap:14px 44px;padding:28px 0;border-bottom:1px solid var(--line)}
+.matrix-label .idx{font:500 .76rem/1 var(--mono);color:var(--faint)}
+.matrix-label h3{margin:8px 0 6px;font-size:1.16rem;letter-spacing:-.01em}
+.matrix-label p{color:var(--muted);font-size:.92rem;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{padding:7px 11px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);font:500 .82rem/1.2 var(--mono);color:var(--text-2)}
+.matrix .chips li.key{border-color:rgba(94,234,212,.42);color:var(--text)}
+.applied{grid-column:2;font:.78rem/1.55 var(--mono);color:var(--faint)}
+.applied b{font-weight:500;color:var(--muted)}
+@media (max-width:720px){.matrix-row{grid-template-columns:1fr}.applied{grid-column:1}}
+.principles-title{margin:56px 0 18px;font:600 .78rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.principles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:0;padding:0;list-style:none;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.principles li{padding:24px 22px;background:var(--bg)}
+.principles .num{font:500 .76rem/1 var(--mono);color:var(--accent)}
+.principles h3{margin:12px 0 8px;font-size:1.02rem;letter-spacing:-.01em}
+.principles p{color:var(--muted);font-size:.9rem;line-height:1.55}
+@media (max-width:960px){.principles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.principles{grid-template-columns:1fr}}
+/* Projects: filters + cards */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filter{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 15px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--muted);font:600 .88rem/1 var(--sans);cursor:pointer;transition:color .2s,background-color .2s,border-color .2s}
+.filter:hover{color:var(--text);border-color:var(--slate)}
+.filter .count{padding:3px 7px;border-radius:999px;background:var(--surface-2);font:500 .74rem/1 var(--mono);color:var(--faint)}
+.filter[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+.filter[aria-pressed="true"] .count{background:rgba(13,16,20,.12);color:var(--bg)}
+[data-cat~="ai"]{--cat:var(--accent)} [data-cat~="doc"]{--cat:var(--sky)} [data-cat~="data"]{--cat:var(--amber)} [data-cat~="oss"]{--cat:var(--rose)}
+.grid-cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;gap:14px;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,var(--surface),rgba(21,26,33,.5));transition:border-color .25s,transform .25s var(--ease),box-shadow .25s}
+.card:hover{border-color:var(--line-2);transform:translateY(-2px);box-shadow:0 20px 44px -26px rgba(0,0,0,.85)}
+.card:not([hidden]){animation:rise .42s var(--ease) both}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card-num{font:500 .78rem/1 var(--mono);color:var(--faint)}
+.tag{display:inline-flex;align-items:center;gap:7px;font:500 .74rem/1 var(--mono);letter-spacing:.04em;color:var(--muted)}
+.tag::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--cat)}
+.card h3{margin:0;font-size:1.22rem;line-height:1.25;letter-spacing:-.015em}
+.card .sum{color:var(--muted);font-size:.94rem;line-height:1.6}
+.trace{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#0a0d11;font:.76rem/1.6 var(--mono);color:var(--text-2);overflow-wrap:anywhere}
+.trace::before{content:"$ ";color:var(--accent)}
+.card .chips{gap:6px}
+.card .chips li{padding:5px 8px;font-size:.73rem}
+.card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:auto;padding-top:4px}
+.builds-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin:56px 0 18px;padding-top:28px;border-top:1px dashed var(--line-2)}
+.builds-head h3{margin:0;font-size:1.3rem;letter-spacing:-.015em}
+.builds-head p{color:var(--muted);font-size:.92rem}
+.grid-builds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:14px}
+.card.build{padding:20px;gap:11px}
+.card.build h3{font-size:1.08rem}
+.card.build .sum{font-size:.88rem}
+
+/* Resume callout */
+.resume-card{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(230px,280px);gap:clamp(24px,4vw,52px);padding:clamp(24px,4vw,44px);border:1px solid var(--line-2);border-radius:20px;background:radial-gradient(600px 300px at 0% 0%,rgba(94,234,212,.09),transparent 70%),var(--surface);overflow:hidden}
+.resume-stat{display:flex;flex-direction:column;gap:10px;min-width:150px}
+.resume-stat .big{font:700 clamp(4.2rem,9vw,6.6rem)/.85 var(--display);letter-spacing:-.06em}
+.resume-stat .big span{color:var(--accent)}
+.resume-stat .cap{max-width:14ch;font:500 .8rem/1.45 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.resume-body h3{margin:0 0 10px;font-size:1.25rem;line-height:1.3;letter-spacing:-.015em}
+.resume-body > p{color:var(--text-2)}
+.facts{display:grid;gap:12px;margin:22px 0 0}
+.facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding-top:12px;border-top:1px solid var(--line)}
+.facts dt{font:500 .76rem/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.facts dd{margin:0;font-size:.93rem;color:var(--text-2)}
+.resume-actions{display:flex;flex-direction:column;gap:10px}
+.resume-actions .btn{width:100%;justify-content:flex-start}
+.resume-actions .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.resume-actions .row .btn{justify-content:center}
+.resume-actions .hint{margin-top:4px;font:.8rem/1.5 var(--mono);color:var(--faint)}
+@media (max-width:1020px){.resume-card{grid-template-columns:auto minmax(0,1fr)}.resume-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.resume-actions .row{grid-column:span 1}}
+@media (max-width:640px){.resume-card{grid-template-columns:1fr}.resume-stat{flex-direction:row;align-items:flex-end;gap:16px}.facts div{grid-template-columns:1fr;gap:4px}}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:start}
+.email-card{padding:24px;border:1px solid var(--line-2);border-radius:var(--radius);background:var(--surface)}
+.email-card .label{font:500 .76rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.email-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:14px}
+.email-link{font:500 clamp(1rem,2.3vw,1.32rem)/1.3 var(--mono);color:var(--text);text-decoration:none;overflow-wrap:anywhere;border-bottom:1px solid var(--line-2)}
+.email-link:hover{border-color:var(--accent)}
+.copy-btn .ico-done{display:none}
+.copy-btn.copied{border-color:var(--accent);color:var(--accent);background:rgba(94,234,212,.08)}
+.copy-btn.copied .ico-copy{display:none}
+.copy-btn.copied .ico-done{display:inline-block}
+.email-card .btn-primary{margin-top:20px}
+.contact-links{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.contact-links a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg-2);text-decoration:none;transition:border-color .2s,background-color .2s}
+.contact-links a:hover{border-color:var(--line-2);background:var(--surface)}
+.contact-links .ico{width:22px;height:22px;color:var(--text-2)}
+.contact-links strong{display:block;font-weight:600}
+.contact-links small{display:block;font:.8rem/1.4 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.contact-links .go{width:18px;height:18px;color:var(--faint);transition:transform .2s var(--ease),color .2s}
+.contact-links a:hover .go{transform:translate(2px,-2px);color:var(--accent)}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
+
+/* Footer */
+.site-footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--faint);font-size:.86rem}
+.footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.footer-inner a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-2)}
+.footer-inner a:hover{color:var(--text);border-color:var(--accent)}
+
+/* ==========================================================================
+   Case-study modal
+   ========================================================================== */
+.modal{width:min(1160px,calc(100% - 32px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--line-2);border-radius:18px;background:var(--bg-2);color:var(--text);box-shadow:0 40px 120px -20px rgba(0,0,0,.85);overflow:hidden}
+.modal[open]{display:flex;flex-direction:column;animation:modal-in .3s var(--ease)}
+.modal::backdrop{background:rgba(4,6,9,.76);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px clamp(18px,3vw,32px) 18px;border-bottom:1px solid var(--line)}
+.modal-kicker{font:500 .76rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.modal-head h2{margin:8px 0 6px;font:700 clamp(1.45rem,3vw,2.1rem)/1.12 var(--display);letter-spacing:-.025em}
+.modal-summary{max-width:78ch;color:var(--muted);font-size:.97rem}
+.modal-body{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:24px clamp(18px,3vw,32px) 34px}
+.arch-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:14px}
+.sub-h{margin:0 0 12px;font:600 .76rem/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.arch-head .sub-h{margin:0}
+.arch-title{margin-top:6px;font-size:1.05rem;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;margin:0;padding:0;font:.78rem/1.2 var(--mono);color:var(--muted)}
+.legend li{display:inline-flex;align-items:center;gap:7px}
+.legend svg{width:22px;height:14px;overflow:visible}
+.diagram-wrap{position:relative;padding:12px;border:1px solid var(--line);border-radius:12px;background-color:#0a0d11;background-image:radial-gradient(rgba(148,163,184,.12) 1px,transparent 1px);background-size:18px 18px}
+.stepper{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
+.stepper .icon-btn{width:40px;height:40px}
+.step-status{flex:1 1 220px;min-width:0;font-size:.9rem;color:var(--text-2)}
+.step-status .mono{margin-right:8px;font-size:.78rem;color:var(--accent)}
+.step-hint{font:.8rem/1.4 var(--mono);color:var(--faint)}
+.as-text{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.as-text summary{cursor:pointer;width:fit-content;font:500 .82rem/1.4 var(--mono);color:var(--muted);border-radius:6px}
+.as-text summary:hover{color:var(--text)}
+.as-text ol{margin:12px 0 0;padding-left:22px;color:var(--text-2);font-size:.9rem}
+.as-text li{margin:6px 0}
+.as-text li span{color:var(--muted)}
+.modal-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px 44px;margin-top:34px}
+.modal-grid .full{grid-column:1/-1}
+.modal-grid p{color:var(--text-2)}
+.pains,.impact{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.pains li,.impact li{position:relative;padding-left:24px;color:var(--text-2);font-size:.94rem;line-height:1.55}
+.pains li::before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;border:1.5px solid var(--rose);border-radius:2px;transform:rotate(45deg)}
+.impact{margin-top:0}
+.impact li::before{content:"";position:absolute;left:3px;top:.38em;width:6px;height:11px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(40deg)}
+.modal-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.modal-links .note{font:.8rem/1.5 var(--mono);color:var(--faint)}
+@media (max-width:760px){.modal-grid{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .modal{width:100%;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;margin:0;border:0;border-radius:0}
+  .modal[open]{display:block;overflow-y:auto;overscroll-behavior:contain}
+  .modal-body{overflow:visible}
+  .modal-head{padding-right:72px}
+  .modal-head [data-close]{position:fixed;top:14px;right:14px;z-index:6;background:rgba(21,26,33,.94)}
+  .diagram-wrap{padding:8px}
+  .step-hint{display:none}
+}
+
+/* Diagram (SVG) */
+.dg{display:block;width:100%;height:auto;margin:0 auto;overflow:visible;font-family:var(--sans);-webkit-user-select:none;user-select:none}
+.dg .t-io{--c:#94a3b8;--f:#151b23}
+.dg .t-proc{--c:#5eead4;--f:#0f1c1b}
+.dg .t-llm{--c:#c4b5fd;--f:#19162a}
+.dg .t-gate{--c:#fbbf24;--f:#1f1a0d}
+.dg .t-store{--c:#7dd3fc;--f:#0f1a24}
+.dg .t-human{--c:#fda4af;--f:#231518}
+.dg .node{cursor:pointer;outline:none;transition:opacity .2s}
+.dg .shape{fill:var(--f);stroke:var(--c);stroke-width:1.3;stroke-opacity:.85;transition:stroke-width .15s}
+.dg .t-human .shape{stroke-dasharray:5 3}
+.dg .glyph{fill:var(--c)}
+.dg .glyph-s{fill:none;stroke:var(--c);stroke-width:1.3}
+.dg .ring{fill:none;stroke:var(--accent);stroke-width:2;opacity:0}
+.dg .node:focus-visible .ring{opacity:1}
+.dg .lbl{font-size:12.5px;font-weight:600;fill:var(--text)}
+.dg .sub{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+.dg.compact .lbl{font-size:11.5px}
+.dg.compact .sub{font-size:9.5px}
+.dg .node:hover .shape{stroke-width:2;stroke-opacity:1}
+.dg .node.active .shape{stroke-width:2.4;stroke-opacity:1;filter:drop-shadow(0 0 7px var(--c))}
+.dg .edge{transition:opacity .2s}
+.dg .edge path{fill:none;stroke:#435063;stroke-width:1.5}
+.dg .edge polygon{fill:#435063}
+.dg .edge.alt path{stroke:#806a34;stroke-dasharray:5 4}
+.dg .edge.alt polygon{fill:#806a34}
+.dg .elbl{font-family:var(--mono);font-size:10px;font-weight:500;fill:var(--muted);paint-order:stroke;stroke:#0a0d11;stroke-width:5px;stroke-linejoin:round}
+.dg.has-active .node{opacity:.3}
+.dg.has-active .node.on{opacity:1}
+.dg.has-active .node.next{opacity:.78}
+.dg.has-active .edge{opacity:.16}
+.dg.has-active .edge.on,.dg.has-active .edge.next{opacity:1}
+.dg .edge.on path{stroke:var(--accent);stroke-width:2;stroke-dasharray:7 5;animation:flow 1s linear infinite}
+.dg .edge.on polygon{fill:var(--accent)}
+.dg .edge.on.alt path{stroke:var(--amber)}
+.dg .edge.on.alt polygon{fill:var(--amber)}
+.dg .edge.next path{stroke:#7b8a9e}
+.dg .edge.next polygon{fill:#7b8a9e}
+.dg-tip{position:absolute;z-index:5;left:0;top:0;width:max-content;max-width:min(300px,calc(100% - 12px));padding:10px 13px 11px;border:1px solid color-mix(in srgb,var(--c,var(--accent)) 45%,var(--line-2));border-radius:9px;background:rgba(10,13,17,.97);box-shadow:0 16px 40px -12px rgba(0,0,0,.8);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+.dg-tip.show{opacity:1;transform:none}
+.dg-tip .tip-type{display:flex;align-items:center;gap:7px;font:500 .7rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c,var(--accent))}
+.dg-tip .tip-type::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c,var(--accent))}
+.dg-tip strong{display:block;margin-top:4px;font-size:.9rem;line-height:1.3}
+.dg-tip p{margin-top:5px;font-size:.82rem;line-height:1.5;color:var(--text-2)}
+
+/* ==========================================================================
+   Motion
+   ========================================================================== */
+@keyframes blink{50%{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes modal-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes flow{to{stroke-dashoffset:-12}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+
+/* ==========================================================================
+   Print: a clean, white, two-page resume
+   ========================================================================== */
+@media print{
+  @page{margin:13mm 14mm 14mm}
+  :root{color-scheme:light}
+  html,body{background:#fff!important;color:#1a1a1a!important}
+  body>:not(#print-resume){display:none!important}
+  #print-resume{display:block!important;font:9.9pt/1.5 "Segoe UI","Helvetica Neue",Arial,sans-serif;color:#1a1a1a}
+  #print-resume a{color:inherit;text-decoration:none}
+  .pr-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10mm;padding-bottom:3mm;border-bottom:1.5pt solid #111}
+  .pr-name{margin:0;font-size:21pt;line-height:1.05;font-weight:700;letter-spacing:-.01em;color:#0b0b0b}
+  .pr-role{margin:1.5mm 0 0;font-size:11pt;font-weight:600;color:#0f766e}
+  .pr-contact{margin:0;text-align:right;font:8.2pt/1.55 Consolas,"Cascadia Code",Menlo,monospace;color:#333}
+  .pr-contact span{display:block}
+  .pr-section{margin-top:5.5mm}
+  .pr-section>h2{margin:0 0 2.6mm;padding-bottom:1mm;border-bottom:.6pt solid #cfcfcf;font:700 7.8pt/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#0f766e}
+  .pr-skills{display:grid;grid-template-columns:31mm 1fr;gap:1.4mm 4mm;margin:0}
+  .pr-skills dt{font-weight:700}
+  .pr-skills dd{margin:0}
+  .pr-sub{margin:0 0 1mm}
+  .pr-list{margin:1mm 0 0;padding-left:4.5mm}
+  .pr-list li{margin:1.1mm 0}
+  .pr-cases{columns:2;column-gap:7mm}
+  .pr-case{break-inside:avoid;margin:0 0 3.6mm}
+  .pr-case h3{margin:0;font-size:10.2pt;font-weight:700}
+  .pr-case p{margin:.3mm 0 0}
+  .pr-stack{margin-top:.6mm!important;font:8pt/1.4 Consolas,Menlo,monospace;color:#555}
+  .pr-foot{margin-top:5mm;padding-top:2mm;border-top:.6pt solid #ddd;font-size:7.7pt;color:#666}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav wrap" aria-label="Primary">
+    <a class="brand" href="#top" aria-label="Aminul Islam, back to top">
+      <span class="brand-mark" aria-hidden="true">AI</span>
+      <span class="brand-name">~/<b>aminul.islam</b></span>
+    </a>
+    <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-menu" id="nav-menu">
+      <ul class="nav-links">
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Case Studies</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="btn btn-sm" type="button" data-print>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg>
+        Resume PDF
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- Hero ================================================================ -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="hero-title">Aminul Islam <span class="h1-role"><span class="dash">—</span> Senior Software Engineer &amp; AI Architect</span></h1>
+        <p class="lede">Over 10 years of experience turning complex enterprise workflows, documents, and large-scale data into production AI products.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">
+            Explore Case Studies
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+          </a>
+          <button class="btn" type="button" data-print title="Opens your browser’s print dialog: choose “Save as PDF”">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg>
+            Download Resume
+          </button>
+          <a class="btn btn-ghost" href="#contact">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+            Get in Touch
+          </a>
+        </div>
+        <p class="cta-note">Resume downloads as a print-ready PDF: choose “Save as PDF” in the dialog.</p>
+        <dl class="proof">
+          <div><dt>10<span>+</span></dt><dd>years of software engineering</dd></div>
+          <div><dt>9</dt><dd>enterprise AI case studies</dd></div>
+          <div><dt>1.46M</dt><dd>log rows analysed in under a second</dd></div>
+          <div><dt>~90<span>%</span></dt><dd>input-token cost cut via prompt caching</dd></div>
+        </dl>
+      </div>
+
+      <figure class="term">
+        <figcaption class="term-bar"><i></i><i></i><i></i><span>~/aminul — profile.yaml</span></figcaption>
+<pre><span class="tk-p">aminul@portfolio</span><span class="tk-c">:~$</span> cat profile.yaml
+<span class="tk-k">name</span>: Aminul Islam
+<span class="tk-k">role</span>: <span class="tk-s">Senior Software Engineer &amp; AI Architect</span>
+<span class="tk-k">experience</span>: <span class="tk-n">10+</span> years
+<span class="tk-k">focus</span>: [enterprise systems, data platforms, applied AI]
+<span class="tk-k">ships</span>:
+  - LangGraph agents &amp; tool calling
+  - RAG · hybrid vector search
+  - OCR &amp; document pipelines
+  - streaming data platforms
+<span class="tk-k">principles</span>:
+  - <span class="tk-s">fail closed</span>
+  - <span class="tk-s">deterministic before generative</span>
+  - <span class="tk-s">humans confirm what matters</span>
+<span class="tk-p">aminul@portfolio</span><span class="tk-c">:~$</span> <span class="cursor" aria-hidden="true"></span></pre>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Skills ============================================================== -->
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">01 · Core skills</p>
+          <h2 id="skills-title">A stack chosen for systems that have to hold up.</h2>
+        </div>
+        <p class="section-lede">Grouped by where each tool sits in the architecture, from agent orchestration down to the infrastructure it runs on.</p>
+      </div>
+
+      <div class="matrix">
+        <div class="matrix-row">
+          <div class="matrix-label">
+            <span class="idx">A /</span>
+            <h3>AI &amp; Agents</h3>
+            <p>Agent orchestration, retrieval, and model routing across local and cloud LLMs.</p>
+          </div>
+          <ul class="chips" aria-label="AI and agents skills">
+            <li class="key">LangGraph</li><li class="key">Model Context Protocol</li><li class="key">RAG</li><li>Hybrid vector search</li><li>Ollama</li><li>Groq</li><li>Anthropic</li><li>AWS Bedrock</li>
+          </ul>
+          <p class="applied"><b>Applied in:</b> HRMS Agent · Researcher · Tender Processing · Log-Parser · AI Search Assistant</p>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-label">
+            <span class="idx">B /</span>
+            <h3>Backend &amp; APIs</h3>
+            <p>Production services with clean layering, authentication, and predictable contracts.</p>
+          </div>
+          <ul class="chips" aria-label="Backend and API skills">
+            <li class="key">Python</li><li class="key">FastAPI</li><li>Django</li><li>Flask</li><li>Node.js</li><li>REST architecture</li>
+          </ul>
+          <p class="applied"><b>Applied in:</b> every case study below</p>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-label">
+            <span class="idx">C /</span>
+            <h3>Data &amp; Search</h3>
+            <p>Streaming pipelines, analytical engines, and the stores that search depends on.</p>
+          </div>
+          <ul class="chips" aria-label="Data and search skills">
+            <li class="key">Polars</li><li>PySpark</li><li>Kafka</li><li class="key">PostgreSQL + pgvector</li><li>Pinecone</li><li>OpenSearch</li><li>Elasticsearch</li><li>MySQL</li><li>Oracle</li>
+          </ul>
+          <p class="applied"><b>Applied in:</b> Log-Parser · Pest Identification · Tender Processing · Data-lake analytics</p>
+        </div>
+        <div class="matrix-row">
+          <div class="matrix-label">
+            <span class="idx">D /</span>
+            <h3>Cloud &amp; Ops</h3>
+            <p>Containerised delivery, managed cloud storage, and automated testing.</p>
+          </div>
+          <ul class="chips" aria-label="Cloud and operations skills">
+            <li class="key">Docker</li><li>AWS S3</li><li>DynamoDB</li><li>Redis</li><li>GitLab CI/CD</li><li>Playwright</li>
+          </ul>
+          <p class="applied"><b>Applied in:</b> Project Management System · Pest Identification · Extraction Workbench</p>
+        </div>
+      </div>
+
+      <h3 class="principles-title">How I build</h3>
+      <ol class="principles">
+        <li><span class="num">01</span><h3>Fail closed</h3><p>If permissions, virus scans or source files can’t be verified, the system stops rather than guesses.</p></li>
+        <li><span class="num">02</span><h3>Deterministic before generative</h3><p>Rules, SQL checks and Polars run first. LLMs add language where it helps, and every model step has a fallback.</p></li>
+        <li><span class="num">03</span><h3>Humans confirm what matters</h3><p>Mutations, low-confidence diagnoses and unverified extractions wait for a person.</p></li>
+        <li><span class="num">04</span><h3>Show the working</h3><p>Every verdict carries its sources, figures and calculation, so a reviewer can check it in seconds.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Projects ============================================================ -->
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">02 · Case studies</p>
+          <h2 id="projects-title">Enterprise AI, built to be inspected.</h2>
+        </div>
+        <p class="section-lede">Nine enterprise case studies and four side builds. Each one opens an interactive pipeline diagram: hover, tap or tab through the stages to trace how data moves and where the guards sit.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter projects by category">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span class="count" data-count="all">13</span></button>
+        <button class="filter" type="button" data-filter="ai" aria-pressed="false">Enterprise AI <span class="count" data-count="ai">4</span></button>
+        <button class="filter" type="button" data-filter="doc" aria-pressed="false">Document &amp; Vision <span class="count" data-count="doc">3</span></button>
+        <button class="filter" type="button" data-filter="data" aria-pressed="false">Data &amp; Logs <span class="count" data-count="data">2</span></button>
+        <button class="filter" type="button" data-filter="oss" aria-pressed="false">Open-Source &amp; Games <span class="count" data-count="oss">4</span></button>
+      </div>
+      <p class="sr-only" id="filter-status" aria-live="polite"></p>
+
+      <div class="grid-cases" data-group>
+        <article class="card" data-cat="ai" id="cs-ai-search">
+          <div class="card-top"><span class="card-num">01</span><span class="tag">Enterprise AI</span></div>
+          <h3>AI Search Assistant</h3>
+          <p class="sum">A conversational layer over a multi-module enterprise PMS. A LangGraph router sends each question to self-correcting SQL, permission-filtered navigation, or rolling session recall.</p>
+          <p class="trace">route → sql ↺ self-check · nav ⟂ acl · recall → answer</p>
+          <ul class="chips" aria-label="Key technologies"><li>LangGraph</li><li>Ollama</li><li>Django REST</li><li>MySQL</li></ul>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-inspect" type="button" data-case="ai-search" aria-haspopup="dialog" aria-label="Inspect Architecture: AI Search Assistant"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M6 9v2.5h12V9M12 11.5V15"/></svg>Inspect Architecture</button>
+            <a class="link-ext" href="https://github.com/Aminul1993/aminul.github.io/blob/main/ai-search-assistant/README.md" target="_blank" rel="noopener">Write-up<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="doc" id="cs-extraction">
+          <div class="card-top"><span class="card-num">02</span><span class="tag">Document &amp; Vision</span></div>
+          <h3>Extraction Workbench</h3>
+          <p class="sum">Human-in-the-loop review for AI-extracted invoices and forms. Browser OCR and LLM schema extraction run in parallel, then converge on a review rail where every value is checked against the page.</p>
+          <p class="trace">ocr ∥ markitdown → groq → locate → status → review</p>
+          <ul class="chips" aria-label="Key technologies"><li>Flask</li><li>MarkItDown</li><li>Groq</li><li>Tesseract.js</li></ul>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-inspect" type="button" data-case="extraction" aria-haspopup="dialog" aria-label="Inspect Architecture: Extraction Workbench"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M6 9v2.5h12V9M12 11.5V15"/></svg>Inspect Architecture</button>
+            <a class="link-ext" href="https://github.com/Aminul1993/Extraction-Workbench" target="_blank" rel="noopener">Repo<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="doc" id="cs-pest">
+          <div class="card-top"><span class="card-num">03</span><span class="tag">Document &amp; Vision</span></div>
+          <h3>Pest Identification</h3>
+          <p class="sum">Crop-damage diagnosis from a phone photo: colour-agnostic background removal, content-aware crops, k-NN plus vision-LLM attributes, and a confidence gate that says “unidentified” rather than guess.</p>
+          <p class="trace">rembg → 5-crop → k-NN + vision → gate³ → dx | review</p>
+          <ul class="chips" aria-label="Key technologies"><li>AWS Bedrock</li><li>OpenSearch k-NN</li><li>DynamoDB</li><li>FastAPI</li></ul>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-inspect" type="button" data-case="pest" aria-haspopup="dialog" aria-label="Inspect Architecture: Pest Identification"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M6 9v2.5h12V9M12 11.5V15"/></svg>Inspect Architecture</button>
+            <a class="link-ext" href="https://github.com/Aminul1993/aminul.github.io/blob/main/pest-identification-platform/README.md" target="_blank" rel="noopener">Write-up<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="ai" id="cs-hrms">
+          <div class="card-top"><span class="card-num">04</span><span class="tag">Enterprise AI</span></div>
+          <h3>HRMS Agent</h3>
+          <p class="sum">Permission-aware chat over an existing HRMS: fail-closed permission fetch, per-user tool assembly, a bounded LangGraph loop, and an explicit confirmation gate before any state change.</p>
+          <p class="trace">perms (fail-closed) → tools → loop ≤ 4 → confirm → act</p>
+          <ul class="chips" aria-label="Key technologies"><li>FastAPI</li><li>LangGraph</li><li>Anthropic Claude</li><li>Pydantic v2</li></ul>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-inspect" type="button" data-case="hrms" aria-haspopup="dialog" aria-label="Inspect Architecture: HRMS Agent"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M6 9v2.5h12V9M12 11.5V15"/></svg>Inspect Architecture</button>
+            <a class="link-ext" href="https://github.com/Aminul1993/aminul.github.io/blob/main/hrms-agent/README.md" target="_blank" rel="noopener">Write-up<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="doc" id="cs-tender">
+          <div class="card-top"><span class="card-num">05</span><span class="tag">Document &amp; Vision</span></div>
+          <h3>Tender Processing</h3>
+          <p class="sum">Eligibility screening for public-sector tenders: recursive unzip, budgeted local OCR, per-tender Pinecone namespaces, hybrid retrieval, and verdict guards that never pass an incomplete read as eligible.</p>
+          <p class="trace">unzip → ocr (budget) → namespace → hybrid → guards</p>
+          <ul class="chips" aria-label="Key technologies"><li>FastAPI</li><li>Groq</li><li>Pinecone</li><li>PaddleOCR</li><li>PostgreSQL</li></ul>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-inspect" type="button" data-case="tender" aria-haspopup="dialog" aria-label="Inspect Architecture: Tender Processing"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M6 9v2.5h12V9M12 11.5V15"/></svg>Inspect Architecture</button>
+            <a class="link-ext" href="https://github.com/Aminul1993/aminul.github.io/blob/main/tender-processing/README.md" target="_blank" rel="noopener">Write-up<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="data" id="cs-pms">
+          <div class="card-top"><span class="card-num">06</span><span class="tag">Data &amp; Logs</span></div>
+          <h3>Project Management System</h3>
+          <p class="sum">Version control and audit for MS Project schedules: gated intake with ClamAV, MPXJ parsing, immutable gzip snapshots, Unique-ID task diffs, and in-browser Gantt editing with MS Project-style recalculation.</p>
+          <p class="trace">clamav → mpxj → snapshot → diff (uid) → gantt</p>
+          <ul class="chips" aria-label="Key technologies"><li>FastAPI</li><li>PostgreSQL 16</li><li>MPXJ / JPype</li><li>Docker</li></ul>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-inspect" type="button" data-case="pms" aria-haspopup="dialog" aria-label="Inspect Architecture: Project Management System"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M6 9v2.5h12V9M12 11.5V15"/></svg>Inspect Architecture</button>
+            <a class="link-ext" href="https://github.com/Aminul1993/aminul.github.io/blob/main/project-management-system/README.md" target="_blank" rel="noopener">Write-up<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="data" id="cs-logparser">
+          <div class="card-top"><span class="card-num">07</span><span class="tag">Data &amp; Logs</span></div>
+          <h3>Log-Parser</h3>
+          <p class="sum">Plain-English questions over millions of syslog rows. A lazy Polars engine runs deterministic error, anomaly and outage detection; Ollama adds root-cause analysis, with a deterministic fallback for every step.</p>
+          <p class="trace">plan → polars (lazy) → detect → rca | fallback → report</p>
+          <ul class="chips" aria-label="Key technologies"><li>Polars</li><li>LangGraph</li><li>Ollama</li><li>pgvector</li></ul>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-inspect" type="button" data-case="logparser" aria-haspopup="dialog" aria-label="Inspect Architecture: Log-Parser"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M6 9v2.5h12V9M12 11.5V15"/></svg>Inspect Architecture</button>
+            <a class="link-ext" href="https://github.com/Aminul1993/Log-Parser" target="_blank" rel="noopener">Repo<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="ai" id="cs-researcher">
+          <div class="card-top"><span class="card-num">08</span><span class="tag">Enterprise AI</span></div>
+          <h3>Researcher</h3>
+          <p class="sum">A multi-agent engine that designs a fresh team of 2–5 specialists per task, routes work with a LangGraph supervisor across skill-matched models, and streams every step live over SSE.</p>
+          <p class="trace">design team → supervisor ⇄ agents → finalize → sse</p>
+          <ul class="chips" aria-label="Key technologies"><li>Flask</li><li>LangGraph</li><li>Groq</li><li>SSE</li></ul>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-inspect" type="button" data-case="researcher" aria-haspopup="dialog" aria-label="Inspect Architecture: Researcher"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M6 9v2.5h12V9M12 11.5V15"/></svg>Inspect Architecture</button>
+            <a class="link-ext" href="https://github.com/Aminul1993/Researcher" target="_blank" rel="noopener">Repo<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg></a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="ai" id="cs-sol">
+          <div class="card-top"><span class="card-num">09</span><span class="tag">Enterprise AI</span></div>
+          <h3>SOL AI Platform</h3>
+          <p class="sum">A healthcare conversational engine delivering 24×7 AI-assisted support, built on Django REST services and locally hosted Ollama models.</p>
+          <p class="trace">chat → django api → context → ollama → reply</p>
+          <ul class="chips" aria-label="Key technologies"><li>Django</li><li>REST APIs</li><li>Ollama</li><li>MySQL</li><li>Docker</li></ul>
+          <div class="card-actions">
+            <button class="btn btn-sm btn-inspect" type="button" data-case="sol" aria-haspopup="dialog" aria-label="Inspect Architecture: SOL AI Platform"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M6 9v2.5h12V9M12 11.5V15"/></svg>Inspect Architecture</button>
+          </div>
+        </article>
+      </div>
+
+      <div data-group>
+        <div class="builds-head">
+          <h3>Open-source &amp; creative builds</h3>
+          <p>Smaller builds outside enterprise work: automation, consumer tools, and a browser game.</p>
+        </div>
+        <div class="grid-builds">
+          <article class="card build" data-cat="oss" id="cs-shortlister">
+            <div class="card-top"><span class="card-num">10</span><span class="tag">Open-Source</span></div>
+            <h3>Shortlister</h3>
+            <p class="sum">Freelance bid assistant: ranks the ten easiest gigs and drafts versioned proposals with a Groq Pitch Writer agent.</p>
+            <ul class="chips" aria-label="Key technologies"><li>Python</li><li>Groq</li><li>Playwright</li></ul>
+            <div class="card-actions">
+              <button class="btn btn-sm btn-inspect" type="button" data-case="shortlister" aria-haspopup="dialog" aria-label="Inspect Architecture: Shortlister">Inspect</button>
+              <a class="link-ext" href="https://github.com/Aminul1993/Shortlister" target="_blank" rel="noopener">Repo<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg></a>
+            </div>
+          </article>
+          <article class="card build" data-cat="oss" id="cs-poster">
+            <div class="card-top"><span class="card-num">11</span><span class="tag">Open-Source</span></div>
+            <h3>Poster</h3>
+            <p class="sum">Vision-assisted social scheduler: pluggable vision models draft captions and hashtags, then posts publish via Meta’s Graph API.</p>
+            <ul class="chips" aria-label="Key technologies"><li>Flask</li><li>Vision LLMs</li><li>Graph API</li></ul>
+            <div class="card-actions">
+              <button class="btn btn-sm btn-inspect" type="button" data-case="poster" aria-haspopup="dialog" aria-label="Inspect Architecture: Poster">Inspect</button>
+              <a class="link-ext" href="https://github.com/Aminul1993/Poster" target="_blank" rel="noopener">Repo<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg></a>
+            </div>
+          </article>
+          <article class="card build" data-cat="oss" id="cs-deen">
+            <div class="card-top"><span class="card-num">12</span><span class="tag">Open-Source</span></div>
+            <h3>Deen</h3>
+            <p class="sum">Multilingual RAG knowledge tool in English, Bengali and Arabic, citing every claim with its source and hadith grade.</p>
+            <ul class="chips" aria-label="Key technologies"><li>FastAPI</li><li>Pinecone</li><li>Groq</li></ul>
+            <div class="card-actions">
+              <button class="btn btn-sm btn-inspect" type="button" data-case="deen" aria-haspopup="dialog" aria-label="Inspect Architecture: Deen">Inspect</button>
+              <a class="link-ext" href="https://github.com/Aminul1993/Deen" target="_blank" rel="noopener">Repo<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg></a>
+            </div>
+          </article>
+          <article class="card build" data-cat="oss" id="cs-aethoria">
+            <div class="card-top"><span class="card-num">13</span><span class="tag">Game</span></div>
+            <h3>Aethoria</h3>
+            <p class="sum">Zero-dependency real-time strategy game on HTML5 Canvas: procedural maps, AI opponent, fog of war and A* pathfinding.</p>
+            <ul class="chips" aria-label="Key technologies"><li>Canvas 2D</li><li>Web Audio</li><li>A*</li></ul>
+            <div class="card-actions">
+              <button class="btn btn-sm btn-inspect" type="button" data-case="aethoria" aria-haspopup="dialog" aria-label="Inspect Architecture: Aethoria">Inspect</button>
+              <a class="link-ext" href="https://aminul1993.github.io/Aethoria/" target="_blank" rel="noopener">Play<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg></a>
+              <a class="link-ext" href="https://github.com/Aminul1993/Aethoria" target="_blank" rel="noopener">Repo<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resume ============================================================== -->
+  <section class="section" id="resume" aria-labelledby="resume-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">03 · Resume / CV</p>
+          <h2 id="resume-title">A decade of enterprise engineering, on two pages.</h2>
+        </div>
+        <p class="section-lede">The printable resume is generated from this page: profile, experience summary, core skills and key case studies, laid out on a clean white background.</p>
+      </div>
+
+      <div class="resume-card">
+        <div class="resume-stat">
+          <span class="big">10<span>+</span></span>
+          <span class="cap">Years of software engineering</span>
+        </div>
+        <div class="resume-body">
+          <h3>Senior Software Engineer · enterprise architecture &amp; applied AI</h3>
+          <p>I design systems that sit on top of real systems of record (project controls, HR, healthcare, procurement) and make them easier to use without making them less safe. My focus is architecture: permission boundaries, data flow, failure modes, and where a human needs to stay in the loop.</p>
+          <dl class="facts">
+            <div><dt>Focus</dt><dd>Enterprise systems · data platforms · applied AI</dd></div>
+            <div><dt>Domains</dt><dd>Construction &amp; project controls · HR · healthcare · agriculture · public procurement · IT operations</dd></div>
+            <div><dt>Core stack</dt><dd>Python · FastAPI · Django · LangGraph · PostgreSQL / pgvector · Docker</dd></div>
+          </dl>
+        </div>
+        <div class="resume-actions">
+          <button class="btn btn-primary" type="button" data-print>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="6" rx="1"/></svg>
+            Download Resume (PDF)
+          </button>
+          <a class="btn" href="resume.pdf" download data-resume-pdf hidden>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg>
+            Hosted resume.pdf
+          </a>
+          <div class="row">
+            <a class="btn btn-ghost" href="https://github.com/Aminul1993" target="_blank" rel="noopener">
+              <svg class="ico fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 8.36 22.9c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+              GitHub
+            </a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/sk-aminul-islam-60300165" target="_blank" rel="noopener">
+              <svg class="ico fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.13c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4V9.5Z"/></svg>
+              LinkedIn
+            </a>
+          </div>
+          <p class="hint">Opens the print dialog; choose “Save as PDF”. The layout is two A4 pages on white.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact ============================================================= -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">04 · Contact</p>
+          <h2 id="contact-title">Have a workflow that should run itself?</h2>
+        </div>
+        <p class="section-lede">I’m always glad to talk about enterprise AI, document pipelines, data platforms, or a system that needs to become dependable.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="email-card">
+          <p class="label">Email</p>
+          <div class="email-row">
+            <a class="email-link" href="mailto:skaminulislam1993@gmail.com">skaminulislam1993@gmail.com</a>
+            <button class="btn btn-sm copy-btn" type="button" data-copy="skaminulislam1993@gmail.com">
+              <svg class="ico ico-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg>
+              <svg class="ico ico-done" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+          <p class="sr-only" id="copy-status" aria-live="polite"></p>
+          <a class="btn btn-primary" href="mailto:skaminulislam1993@gmail.com">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+            Write an email
+          </a>
+        </div>
+        <ul class="contact-links">
+          <li>
+            <a href="https://github.com/Aminul1993" target="_blank" rel="noopener">
+              <svg class="ico fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 8.36 22.9c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+              <span><strong>GitHub</strong><small>github.com/Aminul1993</small></span>
+              <svg class="ico go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/sk-aminul-islam-60300165" target="_blank" rel="noopener">
+              <svg class="ico fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.13c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4V9.5Z"/></svg>
+              <span><strong>LinkedIn</strong><small>in/sk-aminul-islam-60300165</small></span>
+              <svg class="ico go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:skaminulislam1993@gmail.com">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+              <span><strong>Email</strong><small>skaminulislam1993@gmail.com</small></span>
+              <svg class="ico go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© <span data-year>2026</span> Aminul Islam. Hosted on <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>, built as a single HTML file with no frameworks and no build step.</p>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<!-- Case-study modal ======================================================= -->
+<dialog class="modal" id="case-modal" aria-labelledby="m-title" aria-describedby="m-summary">
+  <header class="modal-head">
+    <div>
+      <p class="modal-kicker" id="m-kicker"></p>
+      <h2 id="m-title"></h2>
+      <p class="modal-summary" id="m-summary"></p>
+    </div>
+    <button class="icon-btn" type="button" data-close aria-label="Close case study" autofocus>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </header>
+  <div class="modal-body">
+    <section aria-labelledby="m-arch">
+      <div class="arch-head">
+        <div>
+          <h3 class="sub-h" id="m-arch">Pipeline architecture</h3>
+          <p class="arch-title" id="m-dg-title"></p>
+        </div>
+        <ul class="legend" aria-label="Diagram legend">
+          <li><svg viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="1" width="20" height="12" rx="6" fill="#151b23" stroke="#94a3b8"/></svg>Input / output</li>
+          <li><svg viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="1" width="20" height="12" rx="2.5" fill="#0f1c1b" stroke="#5eead4"/></svg>Process</li>
+          <li><svg viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="1" width="20" height="12" rx="2.5" fill="#19162a" stroke="#c4b5fd"/><path d="M17 3.2l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z" fill="#c4b5fd"/></svg>Model / LLM</li>
+          <li><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M5 1h12l4 6-4 6H5L1 7z" fill="#1f1a0d" stroke="#fbbf24"/></svg>Gate / guard</li>
+          <li><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M1 3.5A10 2.5 0 0 1 21 3.5V10.5A10 2.5 0 0 1 1 10.5Z M1 3.5A10 2.5 0 0 0 21 3.5" fill="#0f1a24" stroke="#7dd3fc"/></svg>Data store</li>
+          <li><svg viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="1" width="20" height="12" rx="2.5" fill="#231518" stroke="#fda4af" stroke-dasharray="3 2"/></svg>Human review</li>
+          <li><svg viewBox="0 0 22 14" aria-hidden="true"><path d="M1 7h20" stroke="#806a34" stroke-width="1.5" stroke-dasharray="4 3"/></svg>Fallback / reject</li>
+        </ul>
+      </div>
+      <div class="diagram-wrap" id="dg-wrap">
+        <div class="dg-tip" id="dg-tip" hidden></div>
+      </div>
+      <div class="stepper">
+        <button class="icon-btn" type="button" data-step="-1" aria-label="Previous stage">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <button class="icon-btn" type="button" data-step="1" aria-label="Next stage">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <p class="step-status" id="dg-status"><span class="mono">Stage –</span>Step through the pipeline, or select any stage.</p>
+        <span class="step-hint">hover · tap · tab · click to pin</span>
+      </div>
+      <p class="sr-only" id="dg-live" aria-live="polite"></p>
+      <details class="as-text">
+        <summary>Read the pipeline as text</summary>
+        <ol id="m-steps"></ol>
+      </details>
+    </section>
+
+    <div class="modal-grid">
+      <section aria-labelledby="m-problem-h">
+        <h3 class="sub-h" id="m-problem-h">Business problem</h3>
+        <p id="m-problem"></p>
+        <ul class="pains" id="m-pains"></ul>
+      </section>
+      <section aria-labelledby="m-impact-h">
+        <h3 class="sub-h" id="m-impact-h">Business impact</h3>
+        <ul class="impact" id="m-impact"></ul>
+      </section>
+      <section class="full" aria-labelledby="m-stack-h">
+        <h3 class="sub-h" id="m-stack-h">Tech stack</h3>
+        <ul class="chips" id="m-stack"></ul>
+      </section>
+    </div>
+    <div class="modal-links" id="m-links"></div>
+  </div>
+</dialog>
+
+<!-- Print-only resume (rendered by the @media print stylesheet) ============ -->
+<section id="print-resume" class="print-only" aria-label="Printable resume">
+  <header class="pr-head">
+    <div>
+      <h1 class="pr-name">Aminul Islam</h1>
+      <p class="pr-role">Senior Software Engineer &amp; AI Architect</p>
+    </div>
+    <p class="pr-contact">
+      <span>skaminulislam1993@gmail.com</span>
+      <span>github.com/Aminul1993</span>
+      <span>linkedin.com/in/sk-aminul-islam-60300165</span>
+      <span data-print-url hidden></span>
+    </p>
+  </header>
+
+  <section class="pr-section">
+    <h2>Profile</h2>
+    <p>Senior Software Engineer with 10+ years of experience building enterprise applications, data platforms and applied-AI products. Turns complex enterprise workflows, documents and large-scale data into production AI systems (LangGraph agents, hybrid retrieval, OCR pipelines) engineered to fail closed, show their working, and keep people in control of consequential actions.</p>
+  </section>
+
+  <section class="pr-section">
+    <h2>Core skills</h2>
+    <dl class="pr-skills">
+      <dt>AI &amp; Agents</dt><dd>LangGraph, Model Context Protocol, RAG, hybrid vector search, local &amp; cloud LLMs (Ollama, Groq, Anthropic, AWS Bedrock)</dd>
+      <dt>Backend &amp; APIs</dt><dd>Python, FastAPI, Django, Flask, Node.js, REST architecture</dd>
+      <dt>Data &amp; Search</dt><dd>Polars, PySpark, Kafka, PostgreSQL + pgvector, Pinecone, OpenSearch, Elasticsearch, MySQL, Oracle</dd>
+      <dt>Cloud &amp; Ops</dt><dd>Docker, AWS S3, DynamoDB, Redis, GitLab CI/CD, Playwright</dd>
+    </dl>
+  </section>
+
+  <section class="pr-section">
+    <h2>Experience summary</h2>
+    <p class="pr-sub"><strong>Senior Software Engineer</strong> · 10+ years · enterprise systems, data platforms &amp; applied AI</p>
+    <ul class="pr-list">
+      <li>Architected AI layers over existing systems of record (project management, HRMS and healthcare platforms) with permission-aware routing, per-user tool gating and fail-closed authorization.</li>
+      <li>Built document-intelligence pipelines (OCR, MarkItDown, vision LLMs, hybrid retrieval) for invoices, tenders and field imagery, with human-in-the-loop review and auditable verdicts.</li>
+      <li>Engineered data platforms on Kafka, PySpark and Polars, including sub-second analytics across 1.46M log records and deterministic anomaly detection.</li>
+      <li>Delivered production APIs in FastAPI, Django and Flask on PostgreSQL / pgvector, MySQL and Oracle, shipped with Docker and GitLab CI/CD.</li>
+      <li>Controlled LLM cost and reliability with prompt caching (~90% input-token savings), budgeted OCR, adaptive retrieval (24% less context) and deterministic fallbacks.</li>
+    </ul>
+  </section>
+
+  <section class="pr-section">
+    <h2>Selected case studies</h2>
+    <div class="pr-cases">
+      <article class="pr-case"><h3>AI Search Assistant</h3><p>LangGraph router over an enterprise PMS: self-correcting read-only SQL, permission-filtered navigation and rolling session recall.</p><p class="pr-stack">Django REST · LangGraph · Ollama · MySQL</p></article>
+      <article class="pr-case"><h3>Extraction Workbench</h3><p>Parallel browser OCR and Groq schema extraction converging on a human-in-the-loop review rail; verified JSON returned to the host app.</p><p class="pr-stack">Flask · MarkItDown · Groq · Tesseract.js</p></article>
+      <article class="pr-case"><h3>Pest Identification Platform</h3><p>Background removal, 5-crop embeddings, OpenSearch k-NN and vision-LLM attributes behind a triple-signal confidence gate with expert-review fallback.</p><p class="pr-stack">AWS Bedrock · OpenSearch · DynamoDB · S3</p></article>
+      <article class="pr-case"><h3>HRMS Agent</h3><p>Fail-closed permission fetch, per-user tool assembly, a bounded LangGraph loop and explicit confirmation before every mutation.</p><p class="pr-stack">FastAPI · LangGraph · Anthropic Claude</p></article>
+      <article class="pr-case"><h3>Tender Processing</h3><p>Recursive unzip, budgeted PaddleOCR, per-tender Pinecone namespaces, hybrid retrieval and auditable eligibility verdict guards.</p><p class="pr-stack">FastAPI · Groq · Pinecone · PaddleOCR · PostgreSQL</p></article>
+      <article class="pr-case"><h3>Project Management System</h3><p>ClamAV-gated intake, MPXJ parsing, immutable gzip versions, Unique-ID task diffs and in-browser Gantt recalculation.</p><p class="pr-stack">FastAPI · PostgreSQL · MPXJ · Docker</p></article>
+      <article class="pr-case"><h3>Log-Parser</h3><p>Natural-language query planner, lazy Polars streaming engine, deterministic anomaly detection and Ollama root-cause analysis with fallbacks.</p><p class="pr-stack">FastAPI · LangGraph · Polars · pgvector</p></article>
+      <article class="pr-case"><h3>Researcher</h3><p>Dynamic 2–5 agent teams, a LangGraph supervisor routing across skill-matched models, and live SSE streaming.</p><p class="pr-stack">Flask · LangGraph · Groq · SSE</p></article>
+      <article class="pr-case"><h3>SOL AI Platform</h3><p>Healthcare conversational assistant on Django REST services and locally hosted Ollama models.</p><p class="pr-stack">Django · REST · Ollama · MySQL · Docker</p></article>
+    </div>
+  </section>
+
+  <section class="pr-section">
+    <h2>Open-source &amp; creative builds</h2>
+    <ul class="pr-list">
+      <li><strong>Shortlister</strong>: freelance bid assistant with a Groq Pitch Writer agent.</li>
+      <li><strong>Poster</strong>: vision-assisted social media scheduler publishing via Meta’s Graph API.</li>
+      <li><strong>Deen</strong>: multilingual (EN · BN · AR) RAG knowledge tool with cited sources.</li>
+      <li><strong>Aethoria</strong>: zero-dependency HTML5 Canvas real-time strategy game.</li>
+    </ul>
+  </section>
+  <p class="pr-foot">Interactive case studies and architecture diagrams: github.com/Aminul1993</p>
+</section>
+
+<script>
+(() => {
+'use strict';
+
+/* ==========================================================================
+   Case-study data. Each diagram is laid out on a grid of ranks (r: steps
+   along the flow) and lanes (l: parallel branches). The renderer turns it
+   into a horizontal pipeline on wide screens and a vertical one on phones.
+   Node types: io, proc, llm, gate, store, human.
+   Edge options: alt (dashed fallback / reject path), loop (-1 | 1, feedback
+   arc on that side), label, bend:'src' (turn right after the source).
+   ========================================================================== */
+const RM = 'https://github.com/Aminul1993/aminul.github.io/blob/main/';
+const GH = 'https://github.com/Aminul1993/';
+
+const CASES = {
+  'ai-search': {
+    n: '01', kind: 'Case study', cat: 'Enterprise AI', title: 'AI Search Assistant',
+    summary: 'A conversational layer over a multi-module enterprise project management system. Every question is classified and routed to a self-correcting SQL agent, permission-filtered navigation, or session recall.',
+    problem: 'Enterprise users lost time hunting for information spread across modules. Before the assistant they had to:',
+    pains: ['Locate data scattered across many modules and menus', 'Work out which screen or workflow handles a task', 'Pull live project figures without a custom report', 'Learn how modules relate, which slowed onboarding'],
+    impact: ['Faster information discovery across every module', 'Less navigation effort and menu hunting', 'Answers that respect each user’s exact permissions', 'Stronger adoption of the enterprise application'],
+    stack: ['Python', 'Django', 'Django REST Framework', 'LangGraph', 'Ollama', 'MySQL', 'Knox auth'],
+    links: [['Technical write-up', RM + 'ai-search-assistant/README.md']],
+    diagram: {
+      title: 'LangGraph query router with three specialist paths',
+      nodes: [
+        { id: 'q', r: 0, l: 0, t: 'io', label: 'User question', sub: 'plain English', cap: 'A user asks in plain English from inside the PMS: no menus, no module hunting.' },
+        { id: 'route', r: 1, l: 0, t: 'llm', label: 'decide_flow', sub: 'LangGraph router', cap: 'A LangGraph classifier decides per question whether it needs live data, a screen or knowledge answer, or session recall, instead of one monolithic prompt.' },
+        { id: 'sql', r: 2, l: -1, t: 'llm', label: 'Generate SQL', sub: 'path A · read-only', cap: 'Reporting questions become a generated, read-only SQL query against live project data.' },
+        { id: 'acl', r: 2, l: 0, t: 'gate', label: 'Permission filter', sub: 'path B · module ACL', cap: 'Candidate screens are filtered against the user’s module, sub-module and settings permissions before the model sees them, so it cannot recommend a page the user can’t open.' },
+        { id: 'mem', r: 2, l: 1, t: 'store', label: 'Session summary', sub: 'path C · rolling memory', cap: '“What did we discuss earlier?” is answered from a rolling per-session summary instead of replaying the whole transcript.' },
+        { id: 'chk', r: 3, l: -1, t: 'gate', label: 'SQL self-check', sub: 'review · re-plan', cap: 'The generated query is reviewed and, if needed, re-planned before it runs. Self-correction happens before anything touches the database.' },
+        { id: 'nav', r: 3, l: 0, t: 'proc', label: 'Route match', sub: 'deep link or knowledge', cap: 'The best permitted screen comes back as a deep link, or as a domain-knowledge answer when no screen applies.' },
+        { id: 'run', r: 4, l: -1, t: 'store', label: 'Run on MySQL', sub: 'live project data', cap: 'Only the reviewed, read-only query executes against live MySQL project data.' },
+        { id: 'save', r: 5, l: 0, t: 'store', label: 'Persist turn', sub: 'refresh summary', cap: 'Every turn is stored and the session’s rolling summary refreshed, so follow-up questions keep their context.' },
+        { id: 'out', r: 6, l: 0, t: 'io', label: 'Final response', sub: 'Knox-secured API', cap: 'The answer returns through a Django REST endpoint secured with Knox token authentication.' }
+      ],
+      edges: [['q', 'route'], ['route', 'sql'], ['route', 'acl'], ['route', 'mem'], ['sql', 'chk'], ['chk', 'sql', { loop: -1, label: 're-plan' }], ['chk', 'run'], ['acl', 'nav'], ['run', 'save'], ['nav', 'save'], ['mem', 'save'], ['save', 'out']]
+    }
+  },
+
+  'extraction': {
+    n: '02', kind: 'Case study', cat: 'Document & Vision', title: 'Extraction Workbench',
+    summary: 'A human-in-the-loop review tool for AI-extracted document data: an LLM maps each invoice or form onto a reference schema, every value is checked against the page, and the verified record is posted back to the host application.',
+    problem: 'Invoices, purchase orders, vendor documents and image-based forms arrive in endless layouts. Template OCR breaks on:',
+    pains: ['Variable layouts and shifting field positions', 'Poor scans and phone photos', 'Missing or inconsistent labels', 'LLM output that can’t be trusted without fast, per-value verification'],
+    impact: ['Less manual data entry', 'Reviewer time spent only on uncertain values; page-backed values confirm automatically', 'Fewer extraction errors reaching downstream systems', 'One schema file onboards a new document type', 'Keeps working when the AI service is down, via in-browser OCR'],
+    stack: ['Python', 'Flask', 'MarkItDown', 'Groq', 'Tesseract.js', 'pdf.js', 'Waitress', 'Playwright'],
+    links: [['GitHub repo', GH + 'Extraction-Workbench'], ['In-house version write-up', RM + 'extraction-workbench/README.md']],
+    diagram: {
+      title: 'Parallel OCR and schema extraction, converging on human review',
+      nodes: [
+        { id: 'up', r: 0, l: 0, t: 'io', label: 'Document upload', sub: 'PDF · JPG · PNG', cap: 'The workbench opens as a popup from the host app with a signed, expiring launch token, and the reviewer uploads an invoice or form.' },
+        { id: 'ocr', r: 1, l: -0.5, t: 'proc', label: 'Browser OCR', sub: 'Tesseract.js · word boxes', cap: 'Tesseract.js reads the page in the browser and records every word’s position, in parallel with server-side extraction.' },
+        { id: 'md', r: 1, l: 0.5, t: 'proc', label: 'MarkItDown', sub: 'Flask API', cap: 'Server-side, MarkItDown normalises PDFs, Office files and HTML into Markdown for the model.' },
+        { id: 'fb', r: 2, l: -0.5, t: 'proc', label: 'OCR fallback', sub: 'label: value match', cap: 'If the extraction API is unavailable, values are matched from “label: value” lines in the OCR text, and every one of them waits for a reviewer.' },
+        { id: 'llm', r: 2, l: 0.5, t: 'llm', label: 'Schema extraction', sub: 'Groq LLM · JSON', cap: 'A Groq-hosted model maps the content onto one reference schema. Every field returns as a string, every group as rows with exactly its keys, and anything else is dropped.' },
+        { id: 'loc', r: 3, l: 0, t: 'proc', label: 'Locate values', sub: 'bind to word boxes', cap: 'Each extracted value is searched for on the page and bound to the OCR words that back it.' },
+        { id: 'gate', r: 4, l: 0, t: 'gate', label: 'Confidence status', sub: 'confirmed · check · missing', cap: 'A value auto-confirms only when read with high OCR confidence on a line that also carries a word of its label; a line item only when every cell reads on one line. Everything else waits.' },
+        { id: 'rev', r: 5, l: 0, t: 'human', label: 'Review rail', sub: 'drag · resize · re-read', cap: 'Reviewers confirm, edit, flag or skip each value, drag and resize marker boxes, re-run OCR on a box and accept one-click suggestions, all from the keyboard if they prefer.' },
+        { id: 'out', r: 6, l: 0, t: 'io', label: 'Verified JSON', sub: 'postMessage → host', cap: 'The verified record is posted back to the host application via postMessage to an exact target origin.' }
+      ],
+      edges: [['up', 'ocr'], ['up', 'md'], ['ocr', 'loc', { bend: 'src' }], ['ocr', 'fb', { alt: true }], ['md', 'llm'], ['fb', 'loc', { alt: true }], ['llm', 'loc'], ['loc', 'gate'], ['gate', 'rev'], ['rev', 'out']]
+    }
+  },
+
+  'pest': {
+    n: '03', kind: 'Case study', cat: 'Document & Vision', title: 'Pest Identification Platform',
+    summary: 'A multimodal diagnostic platform: field users photograph crop damage and receive a structured, expert-grade pest or disease diagnosis in seconds, or an honest “unidentified” routed to an expert.',
+    problem: 'Crop-protection expertise is scarce and centralised in a few agronomists, so diagnosis waits on expert availability. Field photos also defeat naïve matching:',
+    pains: ['Arbitrary angles, variable light and unmarked diagnostic regions', 'Whole-image similarity diluted by soil, hands and background', 'Existing tools that only work by exact catalogue or filename lookup'],
+    impact: ['First-pass diagnosis in seconds instead of days of expert relay', 'Targeted early treatment instead of broad-spectrum spraying', 'Expert time refocused on genuinely ambiguous cases', 'A compounding, self-improving crop-protection knowledge base'],
+    stack: ['Python', 'FastAPI', 'AWS Bedrock (Titan + vision LLM)', 'Amazon OpenSearch k-NN', 'DynamoDB', 'S3', 'rembg'],
+    links: [['Technical write-up', RM + 'pest-identification-platform/README.md']],
+    diagram: {
+      title: 'Four AI signals behind a triple-signal confidence gate',
+      nodes: [
+        { id: 'photo', r: 0, l: 0, t: 'io', label: 'Field photo', sub: 'any angle · any light', cap: 'Anyone on the estate photographs a damaged leaf, stem or fruit: unposed, in variable light, with no marked region.' },
+        { id: 'bg', r: 1, l: 0, t: 'proc', label: 'Background removal', sub: 'colour-agnostic', cap: 'Soil, grass, hands and surfaces are stripped, deliberately without a hue mask, because crop damage is itself a colour deviation from healthy tissue.' },
+        { id: 'crop', r: 2, l: 0, t: 'proc', label: '5-crop variants', sub: 'edge-density scoring', cap: 'Five content-aware crops are scored by edge density, so a diagnostic region anywhere in the frame is captured tightly instead of diluted.' },
+        { id: 'knn', r: 3, l: -0.5, t: 'store', label: 'Embedding k-NN', sub: 'Titan · OpenSearch', cap: 'Each crop is embedded with Bedrock Titan Multimodal Embeddings and matched against verified references with OpenSearch k-NN.' },
+        { id: 'vlm', r: 3, l: 0.5, t: 'llm', label: 'Vision attributes', sub: 'texture · lesion · colour', cap: 'A vision LLM extracts plant-part-aware attributes (texture, lesion shape, colour, description), a language signal raw pixels cannot provide.' },
+        { id: 'gate', r: 4, l: 0, t: 'gate', label: 'Triple-signal gate', sub: 'similarity · confidence · match', cap: 'Confident only when image similarity, evaluator confidence and a match against the admin’s verified description all agree, with a deterministic numeric fallback if the evaluator is down.' },
+        { id: 'dx', r: 5, l: -0.5, t: 'io', label: 'Diagnosis', sub: 'pest · part · treatment', cap: 'Confident results return the pest or disease, affected plant part, seasonal behaviour, symptoms and recommended treatment, with the matched region.' },
+        { id: 'hq', r: 5, l: 0.5, t: 'human', label: 'Expert review', sub: 'honest “unidentified”', cap: 'Unconfident cases report “unidentified” and join an agronomist queue, enriched in the background with the AI’s best-effort lead.' },
+        { id: 'kb', r: 6, l: 0.5, t: 'store', label: 'Knowledge base', sub: 'DynamoDB · S3', cap: 'Each resolved review becomes a new verified reference, so every “we don’t know” grows the knowledge base.' }
+      ],
+      edges: [['photo', 'bg'], ['bg', 'crop'], ['crop', 'knn'], ['crop', 'vlm'], ['knn', 'gate'], ['vlm', 'gate'], ['gate', 'dx'], ['gate', 'hq', { alt: true }], ['hq', 'kb']]
+    }
+  },
+
+  'hrms': {
+    n: '04', kind: 'Case study', cat: 'Enterprise AI', title: 'HRMS Agent',
+    summary: 'A permission-aware conversational layer over an existing HRMS. Employees check leave balances, apply for leave and review team attendance in plain language, and HRMS stays the only system of record.',
+    problem: 'Routine HR tasks meant navigating multi-step forms, and the HRMS had no conversational access path. Any new layer had to:',
+    pains: ['Avoid becoming a second source of truth for HR data', 'Respect individually-permissioned (not role-based) access exactly', 'Fit into the existing Angular front end without a second login'],
+    impact: ['Less friction for routine HR self-service', 'HRMS remains the only system of record', 'Lower, more predictable inference cost through prompt caching', 'Auditable operation with no added chat latency', 'An extensible base for payroll and appraisal domains'],
+    stack: ['Python', 'FastAPI', 'LangChain / LangGraph', 'Anthropic Claude (Haiku / Sonnet)', 'httpx', 'PostgreSQL / MySQL', 'Pydantic v2'],
+    links: [['Technical write-up', RM + 'hrms-agent/README.md']],
+    diagram: {
+      title: 'Fail-closed auth, per-user tools and a confirmation gate',
+      nodes: [
+        { id: 'login', r: 0, l: 0, t: 'io', label: 'HRMS login', sub: 'credentials or SSO', cap: 'Employees sign in with existing HRMS credentials or SSO; there is no second login for the Angular front end.' },
+        { id: 'perm', r: 1, l: 0, t: 'gate', label: 'Permission fetch', sub: 'fail-closed', cap: 'The user’s live permission tree is fetched from HRMS. If the fetch fails, login is blocked: no role fallback, no approximation.' },
+        { id: 'tools', r: 2, l: 0, t: 'proc', label: 'Per-user toolset', sub: 'exact alias match', cap: 'Tools are assembled per user by exact alias matching against the permission tree, so the model never sees a tool the user cannot use. Sessions use an HttpOnly token with an 8-hour TTL.' },
+        { id: 'deny', r: 2, l: 1, t: 'io', label: 'Login blocked', sub: 'no fallback role', cap: 'The fail-closed exit: without a verified permission tree there is no session at all.' },
+        { id: 'loop', r: 3, l: 0, t: 'llm', label: 'LangGraph loop', sub: 'Claude · ≤ 4 rounds', cap: 'An explicit StateGraph (call_model → execute_tools → finish / force_final) capped at four rounds, retrying when the model writes a tool call as plain text. The static prompt is cached for roughly 90% input-token savings.' },
+        { id: 'read', r: 4, l: -0.5, t: 'proc', label: 'Read tools', sub: 'HRMS REST API', cap: 'Leave balances and team attendance are read straight from HRMS, which stays the only system of record.' },
+        { id: 'conf', r: 4, l: 0.5, t: 'human', label: 'Confirm payload', sub: 'explicit yes', cap: 'Every mutation (apply or cancel leave, approvals, regularisation) shows its exact payload and waits for explicit user confirmation.' },
+        { id: 'exec', r: 5, l: 0.5, t: 'proc', label: 'Execute mutation', sub: 'HRMS REST API', cap: 'Only a confirmed payload is ever sent to HRMS.' },
+        { id: 'reply', r: 6, l: -0.5, t: 'io', label: 'Plain-language reply', sub: 'chat response', cap: 'The result comes back as a natural-language answer in the chat.' },
+        { id: 'audit', r: 6, l: 0.5, t: 'store', label: 'Async audit log', sub: 'no added latency', cap: 'Every mutation is written to an audit log asynchronously, in the agent’s own schema; no HR data is duplicated.' }
+      ],
+      edges: [['login', 'perm'], ['perm', 'tools'], ['perm', 'deny', { alt: true }], ['tools', 'loop'], ['loop', 'read'], ['loop', 'conf'], ['read', 'loop', { loop: -1, label: 'tool result' }], ['conf', 'exec'], ['exec', 'audit'], ['exec', 'reply'], ['read', 'reply']]
+    }
+  },
+
+  'tender': {
+    n: '05', kind: 'Case study', cat: 'Document & Vision', title: 'Tender Processing',
+    summary: 'AI eligibility screening for a contractor’s bid team. Every document in a public-sector tender is read and indexed, the company is checked criterion by criterion, and every verdict shows its working.',
+    problem: 'Each tender arrives as a zip of NITs, annexures, BOQs and corrigenda, often scanned and nested, with the eligibility criteria buried inside. Screening meant:',
+    pains: ['Reading hundreds of pages per tender, including scans', 'Working out thresholds in mixed units (crore, lakh, rupees)', 'Comparing every requirement with company figures, alone and as JV lead', 'Accepting that a wrong “not eligible” silently loses a real opportunity'],
+    impact: ['Reading time spent only on tenders the company can bid for', 'Every verdict checkable in seconds without opening the PDFs', 'No opportunity lost to an incomplete reading', 'Re-checks after a profile change in a single LLM call', 'Unattended daily screening of tracked departments'],
+    stack: ['Python', 'FastAPI', 'Groq (gpt-oss · Qwen vision)', 'LangChain', 'Pinecone hybrid', 'PaddleOCR / PyMuPDF', 'MarkItDown', 'PostgreSQL'],
+    links: [['Technical write-up', RM + 'tender-processing/README.md']],
+    diagram: {
+      title: 'Read once, index per tender, never pass an incomplete read',
+      nodes: [
+        { id: 'job', r: 0, l: 0, t: 'io', label: 'Tender job', sub: 'batch · daily watchlist', cap: 'Tenders arrive as a batch or through the unattended daily watchlist; jobs queue in PostgreSQL and a worker takes a lease. Already-indexed tenders skip straight to their namespace (dashed path), so a re-check costs one LLM call.' },
+        { id: 'unzip', r: 1, l: 1, t: 'proc', label: 'Recursive unzip', sub: 'MarkItDown', cap: 'Nested zips of NITs, annexures, BOQs and corrigenda are unpacked recursively and converted to text with MarkItDown.' },
+        { id: 'ocr', r: 2, l: 1, t: 'gate', label: 'Budgeted OCR', sub: 'PaddleOCR → vision', cap: 'PaddleOCR reads scans locally for free; only uncertain or table pages go to a vision LLM. A tender that would exceed the OCR budget waits for approval instead of spending tokens.' },
+        { id: 'ns', r: 3, l: 0, t: 'store', label: 'Tender namespace', sub: 'Pinecone · manifest', cap: 'Chunks are embedded and upserted into the tender’s own Pinecone namespace with a manifest, so regenerating re-embeds only the files that changed.' },
+        { id: 'ret', r: 4, l: 0, t: 'proc', label: 'Hybrid retrieval', sub: 'dense + custom sparse', cap: 'Whole qualification sections chosen by a small LLM plus adaptive hybrid search. A custom sparse encoder matches rupee amounts, clause numbers and financial years however they’re written, sending 24% less text to the model.' },
+        { id: 'chk', r: 5, l: 0, t: 'llm', label: 'Eligibility check', sub: 'alone + as JV lead', cap: 'An LLM checks the company criterion by criterion, alone and as joint-venture lead, showing requirement, company figure, calculation and source file.' },
+        { id: 'guard', r: 6, l: 0, t: 'gate', label: 'Verdict guards', sub: 'never guess', cap: 'Fixed status rules: Met only when the profile states it. Eligible is downgraded to Requires Review if any file couldn’t be read or the model’s own criteria table contradicts it.' },
+        { id: 'yes', r: 7, l: -1, t: 'io', label: 'Eligible', sub: 'working shown', cap: 'Every criterion met, with the calculation and source file behind each one.' },
+        { id: 'no', r: 7, l: 0, t: 'io', label: 'Not eligible', sub: 'names the failure', cap: 'Always names the failed criterion, its source file and the figures compared, so it can be checked in seconds.' },
+        { id: 'rev', r: 7, l: 1, t: 'human', label: 'Requires review', sub: 'bid-team override', cap: 'The bid team decides. Their overrides are offered to later tenders with the same requirement, and an optional five-agent deep analysis audits both the AI and the team for confirmation bias.' }
+      ],
+      edges: [['job', 'unzip'], ['job', 'ns', { alt: true }], ['unzip', 'ocr'], ['ocr', 'ns'], ['ns', 'ret'], ['ret', 'chk'], ['chk', 'guard'], ['guard', 'yes'], ['guard', 'no'], ['guard', 'rev', { alt: true }], ['rev', 'chk', { loop: 1, label: 'reuse overrides' }]]
+    }
+  },
+
+  'pms': {
+    n: '06', kind: 'Case study', cat: 'Data & Logs', title: 'Project Management System',
+    summary: 'Version control, comparison and audit for a construction contractor’s Microsoft Project schedules. Every revision is filed as an immutable version, any two compare task by task, and schedules open in the browser with no MS Project licence.',
+    problem: 'Construction programmes are re-issued constantly, but on a shared drive every revision is just a file:',
+    pains: ['Revisions overwritten or lost, with no official register', 'Finding what moved between revisions means comparing by eye', 'Opening a schedule needs an MS Project licence and desktop install', 'No record of who uploaded, restored or changed what, or when'],
+    impact: ['One place for every revision, its history and what changed', 'Schedules readable on any device with no MS Project licence', 'A record that holds up: no overwrites and a complete audit trail', 'Faster progress reviews with exportable task-level diffs'],
+    stack: ['Python', 'FastAPI / Pydantic v2', 'PostgreSQL 16', 'SQLAlchemy 2 / Alembic', 'MPXJ via JPype', 'Jinja2 / Bootstrap 5', 'Docker Compose', 'AWS S3 / Azure Blob'],
+    links: [['Technical write-up', RM + 'project-management-system/README.md']],
+    diagram: {
+      title: 'Gated intake into immutable, comparable versions',
+      nodes: [
+        { id: 'up', r: 0, l: 0, t: 'io', label: 'Upload schedule', sub: '.mpp · MS Project XML', cap: 'A planner uploads a revision of a construction programme as .mpp or MS Project XML.' },
+        { id: 'gates', r: 1, l: 0, t: 'gate', label: 'Intake gates', sub: 'type · size · XXE · ClamAV', cap: 'Type and signature check, 100 MB cap, XXE-safe XML, SHA-256 hash and a ClamAV scan that fails closed.' },
+        { id: 'parse', r: 2, l: 0, t: 'proc', label: 'Parse with MPXJ', sub: 'Java via JPype', cap: 'Each revision is parsed once, at upload, with MPXJ into a normalised schedule snapshot.' },
+        { id: 'rej', r: 2, l: 1, t: 'io', label: 'Rejected', sub: 'fail-closed', cap: 'Anything that fails a gate, including an unavailable virus scanner, is refused and never filed.' },
+        { id: 'ver', r: 3, l: 0, t: 'gate', label: 'Lock + dedupe', sub: 'next version number', cap: 'A row lock, a duplicate check, then the next version number. Version numbers are never reused.' },
+        { id: 'snap', r: 4, l: 0, t: 'store', label: 'Immutable snapshot', sub: 'gzip · write-once', cap: 'Original file (gzip, about 10× smaller), version, snapshot and audit row are written in one transaction. Nothing ever overwrites a revision.' },
+        { id: 'view', r: 5, l: -1, t: 'proc', label: 'Browser viewer', sub: 'Gantt · critical path', cap: 'Outline, zoomable Gantt, critical path, milestones, resources and calendars, with no MS Project licence needed.' },
+        { id: 'diff', r: 5, l: 0, t: 'proc', label: 'Unique-ID diff', sub: 'task-level compare', cap: 'Revisions compare on MS Project Unique IDs, so a renamed or reordered task is a modification, not a delete plus an add. Diffs export to CSV or JSON.' },
+        { id: 'edit', r: 5, l: 1, t: 'human', label: 'Browser edit', sub: 'dates · progress · links', cap: 'Light edits to dates, progress, tasks and predecessors, with links validated before saving.' },
+        { id: 'calc', r: 6, l: 1, t: 'proc', label: 'Recalculate', sub: 'MS Project rules', cap: 'Edits are recalculated with MS Project-style scheduling rules and filed as a new .xml version. Restores work the same way.' }
+      ],
+      edges: [['up', 'gates'], ['gates', 'parse'], ['gates', 'rej', { alt: true }], ['parse', 'ver'], ['ver', 'snap'], ['snap', 'view'], ['snap', 'diff'], ['snap', 'edit'], ['edit', 'calc'], ['calc', 'snap', { loop: 1, label: 'new version' }]]
+    }
+  },
+
+  'logparser': {
+    n: '07', kind: 'Case study', cat: 'Data & Logs', title: 'Log-Parser',
+    summary: 'Raw syslog turned into incidents, root causes and recommended actions. Operators ask in plain English and a LangGraph workflow of specialist agents answers over millions of records stored as Parquet.',
+    problem: 'Infrastructure teams generate millions of syslog lines. Dashboards show what happened but not why, and LLM-only tools can neither hold millions of rows nor repeat their answers. Finding the signal meant:',
+    pains: ['Searching high-volume unstructured text by hand', 'Correlating errors, restarts and outages across hosts', 'Telling scheduled spikes apart from genuine anomalies', 'Reconstructing root cause after the incident is over'],
+    impact: ['Sub-second analysis over millions of records', 'Faster incident triage and root-cause analysis', 'Fewer false alarms: scheduled spikes separated from anomalies', 'Repeatable results via deterministic fallbacks and golden-master tests', 'Safe on sensitive logs, with redaction before any LLM or embedding call'],
+    stack: ['Python', 'FastAPI', 'LangGraph', 'Ollama', 'Polars', 'PostgreSQL / pgvector', 'Docker Compose'],
+    links: [['GitHub repo', GH + 'Log-Parser']],
+    diagram: {
+      title: 'Deterministic detection first, LLM reasoning second',
+      nodes: [
+        { id: 'plan', r: 0, l: 0, t: 'gate', label: 'Query planner', sub: 'rules → LLM fallback', cap: 'Common phrasings map to an intent by rule instantly; the LLM planner runs only when no rule matches, and any host or process it extracts is validated against the dataset, so hallucinated entities are rejected.' },
+        { id: 'rag', r: 1, l: -1, t: 'store', label: 'Hybrid RAG', sub: 'pgvector + full-text', cap: 'Semantic questions retrieve log templates from PostgreSQL + pgvector using combined vector and full-text search.' },
+        { id: 'scan', r: 1, l: 0, t: 'proc', label: 'Polars lazy scan', sub: 'pushdown · streaming', cap: 'Lazy scans with predicate pushdown and streaming analyse all 1.46M rows in under a second once warm; a streaming ingester converts 269 MB of raw syslog to Parquet in about 2 s.' },
+        { id: 'red', r: 2, l: 0, t: 'gate', label: 'Classify + redact', sub: 'secrets out first', cap: 'Records are classified and secrets and emails are redacted before any prompt or embedding, so it is safe to run on sensitive logs.' },
+        { id: 'err', r: 3, l: -1, t: 'proc', label: 'Error detection', sub: 'severity · templates', cap: 'Severity rules plus template mining (IPs, IDs and timestamps masked) surface critical errors and recurring patterns.' },
+        { id: 'anom', r: 3, l: 0, t: 'proc', label: 'Anomaly detection', sub: 'robust z-score', cap: 'Robust z-scores against a rolling median find genuine spikes; daily-recurring spikes are flagged as scheduled jobs, not incidents.' },
+        { id: 'corr', r: 3, l: 1, t: 'proc', label: 'Correlation', sub: 'outages · host health', cap: 'Outages, process failures and 0–100 per-host health scores are computed deterministically.' },
+        { id: 'rca', r: 4, l: -0.5, t: 'llm', label: 'Root-cause analysis', sub: 'Ollama · JSON schema', cap: 'Ollama writes the root-cause analysis with JSON-schema constrained output, a schema-repair retry and a circuit breaker.' },
+        { id: 'fb', r: 4, l: 0.5, t: 'proc', label: 'Deterministic fallback', sub: 'model unavailable', cap: 'If the model is down or its output can’t be repaired, a deterministic fallback completes the analysis. Every LLM step has one.' },
+        { id: 'rep', r: 5, l: 0, t: 'io', label: 'Incident report', sub: 'RCA · summary · actions', cap: 'Executive summary, incident, RCA and host-health reports with recommended actions, backed by 130+ tests including golden-master snapshots.' }
+      ],
+      edges: [['plan', 'rag'], ['plan', 'scan'], ['rag', 'scan'], ['scan', 'red'], ['red', 'err'], ['red', 'anom'], ['red', 'corr'], ['err', 'rca'], ['anom', 'rca'], ['corr', 'rca'], ['rca', 'fb', { alt: true }], ['rca', 'rep'], ['fb', 'rep', { alt: true }]]
+    }
+  },
+
+  'researcher': {
+    n: '08', kind: 'Case study', cat: 'Enterprise AI', title: 'Researcher',
+    summary: 'A dynamic multi-agent research engine that designs a new team of specialist agents for every task. A supervisor routes the work, a finalizer merges the contributions, and every step streams live to the browser.',
+    problem: 'Single-prompt assistants handle complex, multi-step work poorly:',
+    pains: ['One generalist prompt can’t plan, research, code and review equally well', 'Hard-coded pipelines don’t adapt to the shape of each task', 'Long agent runs are a black box with no visible progress', 'Unbounded loops run up cost and may never answer'],
+    impact: ['Higher-quality answers through specialist division of labour', 'Full transparency into agent reasoning, step by step', 'Predictable cost and latency via step, time and concurrency budgets', 'A reusable core, available from the UI, a JSON API or directly from Python'],
+    stack: ['Python', 'Flask', 'LangGraph', 'Groq (per-skill routing)', 'JavaScript', 'Server-Sent Events', 'Bootstrap 5'],
+    links: [['GitHub repo', GH + 'Researcher']],
+    diagram: {
+      title: 'A team designed per task, supervised and bounded',
+      nodes: [
+        { id: 'task', r: 0, l: 0, t: 'io', label: 'Research task', sub: 'UI · JSON API · Python', cap: 'A task arrives from the web UI, the JSON API, or directly from Python.' },
+        { id: 'design', r: 1, l: 0, t: 'llm', label: 'Team designer', sub: '2–5 specialists', cap: 'An LLM reads the task and designs 2–5 agents, each with a name, a role prompt and one skill. If the design is unusable, a fixed Planner · Researcher · Coder · Reviewer team steps in.' },
+        { id: 'sup', r: 2, l: 0, t: 'gate', label: 'Supervisor', sub: 'routes + logs reason', cap: 'A LangGraph supervisor picks the next agent and records why. To stay cheap it reads only the first and last 600 characters of long replies.' },
+        { id: 'a1', r: 3, l: -1, t: 'llm', label: 'Planner agent', sub: 'model by skill', cap: 'Each specialist runs on the model best suited to its skill: planning, research, coding, review, analysis or writing.' },
+        { id: 'a2', r: 3, l: 0, t: 'llm', label: 'Research agent', sub: 'model by skill', cap: 'When a role’s model is rate-limited or refused, the agent falls back to the default model automatically.' },
+        { id: 'a3', r: 3, l: 1, t: 'llm', label: 'Reviewer agent', sub: 'model by skill', cap: 'Specialists divide the labour: one generalist prompt can’t plan, research, code and review equally well.' },
+        { id: 'bud', r: 4, l: 0, t: 'gate', label: 'Finish check', sub: 'FINISH · 10 steps · time', cap: 'Routing stops on FINISH, after 10 agent replies, or when the time budget is spent, so every run ends with an answer. A concurrent-run cap answers 429 Retry-After.' },
+        { id: 'fin', r: 5, l: 0, t: 'llm', label: 'Finalizer', sub: 'merged Markdown', cap: 'The finalizer merges all contributions into one answer, rendered as DOMPurify-sanitised Markdown.' },
+        { id: 'sse', r: 6, l: 0, t: 'io', label: 'Live SSE stream', sub: 'team · routing · steps', cap: 'Team, routing decisions, steps and the final answer stream as Server-Sent Events; a live graph lights up each node with per-step durations and the supervisor’s reasoning.' }
+      ],
+      edges: [['task', 'design'], ['design', 'sup'], ['sup', 'a1'], ['sup', 'a2'], ['sup', 'a3'], ['a1', 'bud'], ['a2', 'bud'], ['a3', 'bud'], ['bud', 'sup', { loop: -1, label: 'next agent' }], ['bud', 'fin'], ['fin', 'sse']]
+    }
+  },
+
+  'sol': {
+    n: '09', kind: 'Case study', cat: 'Enterprise AI', title: 'SOL AI Platform',
+    summary: 'A digital healthcare platform with an always-available conversational assistant, integrating locally hosted LLMs into a healthcare-oriented workflow to improve engagement and accessibility.',
+    problem: 'The platform needed responsive, always-on support for its users without a person behind every conversation. The objectives:',
+    pains: ['Deliver 24×7 AI-driven assistance', 'Improve digital engagement', 'Provide responsive, context-aware conversations', 'Stay modular so new AI capabilities can be added later'],
+    impact: ['Improved accessibility of support', 'Increased user engagement', 'AI-assisted support workflows in production', 'A practical healthcare AI implementation'],
+    stack: ['Python', 'Django', 'REST APIs', 'Ollama', 'MySQL', 'Docker'],
+    links: [],
+    diagram: {
+      title: 'Conversational engine on Django REST and local models',
+      nodes: [
+        { id: 'user', r: 0, l: 0, t: 'io', label: 'User message', sub: 'web or mobile', cap: 'Users reach an always-available conversational assistant from the SOL digital healthcare platform.' },
+        { id: 'api', r: 1, l: 0, t: 'proc', label: 'Django REST API', sub: 'auth · sessions', cap: 'Secure Django REST services handle authentication, sessions and integration with the wider platform.' },
+        { id: 'ctx', r: 2, l: 0, t: 'proc', label: 'Context assembly', sub: 'session history', cap: 'Conversation context is assembled per session so replies stay context-aware.' },
+        { id: 'llm', r: 3, l: 0, t: 'llm', label: 'Local LLM', sub: 'Ollama-hosted', cap: 'Responses come from Ollama-hosted models running on the platform’s own infrastructure.' },
+        { id: 'reply', r: 4, l: -0.5, t: 'io', label: 'Assistant reply', sub: '24×7', cap: 'A responsive, context-aware reply, around the clock.' },
+        { id: 'save', r: 4, l: 0.5, t: 'store', label: 'Persist turn', sub: 'MySQL', cap: 'Turns are stored in MySQL; modular, Dockerised services leave room for new AI capabilities.' }
+      ],
+      edges: [['user', 'api'], ['api', 'ctx'], ['ctx', 'llm'], ['llm', 'reply'], ['llm', 'save']]
+    }
+  },
+
+  'shortlister': {
+    n: '10', kind: 'Side build', cat: 'Open-Source', title: 'Shortlister',
+    summary: 'A freelance gig scout and proposal assistant: it ranks the ten easiest beginner-friendly web gigs and drafts versioned proposals with a Groq-powered Pitch Writer agent.',
+    problem: 'Finding winnable gigs and writing a tailored proposal for each is slow, repetitive work for new freelancers.',
+    pains: [],
+    impact: ['A shortlist of the ten easiest gigs instead of an endless feed', 'Versioned, tailored drafts with a suggested bid and delivery time', 'Every bid is reviewed beside the live project before it is placed'],
+    stack: ['Python', 'Waitress', 'Groq', 'Playwright', 'httpx', 'Freelancer.com API'],
+    links: [['GitHub repo', GH + 'Shortlister']],
+    diagram: {
+      title: 'Scout, rank, draft, review, bid',
+      nodes: [
+        { id: 'src', r: 0, l: 0, t: 'io', label: 'Gig sources', sub: 'Freelancer.com · RSS', cap: 'Beginner-friendly web gigs are pulled from Freelancer.com and RSS feeds.' },
+        { id: 'rank', r: 1, l: 0, t: 'gate', label: 'Rank top ten', sub: 'velocity · independence · clarity', cap: 'Gigs are scored on velocity, independence and clarity; only the ten easiest make the shortlist.' },
+        { id: 'pitch', r: 2, l: 0, t: 'llm', label: 'Pitch Writer', sub: 'Groq agent', cap: 'A Groq-powered agent drafts versioned proposals with a suggested bid and delivery time.' },
+        { id: 'rev', r: 3, l: 0, t: 'human', label: 'Side-by-side review', sub: 'draft beside project', cap: 'Each draft is reviewed next to the live project before anything is sent.' },
+        { id: 'bid', r: 4, l: 0, t: 'io', label: 'Place bid', sub: 'Freelancer.com API', cap: 'Approved bids are placed through Freelancer.com’s API.' }
+      ],
+      edges: [['src', 'rank'], ['rank', 'pitch'], ['pitch', 'rev'], ['rev', 'pitch', { loop: -1, label: 'revise' }], ['rev', 'bid']]
+    }
+  },
+
+  'poster': {
+    n: '11', kind: 'Side build', cat: 'Open-Source', title: 'Poster',
+    summary: 'A self-hosted social media scheduler for Facebook Pages and Instagram, with a pluggable vision-model layer that drafts each post from its image.',
+    problem: 'Keeping Facebook Pages and Instagram fed with well-captioned posts on a schedule is manual, repetitive work.',
+    pains: [],
+    impact: ['Caption, hashtags, category and engagement score drafted for every image', 'Provider-agnostic vision layer: Groq, OpenAI, Anthropic, Gemini or Azure OpenAI', 'Self-hosted scheduling that publishes automatically when posts fall due'],
+    stack: ['Python', 'Flask', 'Vision LLMs', 'Meta Graph API', 'Redis / SQLite', 'Vercel'],
+    links: [['GitHub repo', GH + 'Poster']],
+    diagram: {
+      title: 'Image in, scheduled post out',
+      nodes: [
+        { id: 'img', r: 0, l: 0, t: 'io', label: 'Image upload', sub: 'Page or IG account', cap: 'Upload an image for a Facebook Page or Instagram account.' },
+        { id: 'vis', r: 1, l: 0, t: 'llm', label: 'Vision layer', sub: 'pluggable provider', cap: 'A pluggable vision-model layer (Groq, OpenAI, Anthropic, Gemini or Azure OpenAI) drafts the caption, hashtags, a category and an engagement score.' },
+        { id: 'q', r: 2, l: 0, t: 'store', label: 'Post queue', sub: 'Redis / SQLite', cap: 'Drafted posts are queued with their schedule in Redis or SQLite.' },
+        { id: 'due', r: 3, l: 0, t: 'gate', label: 'Due?', sub: 'scheduler', cap: 'The scheduler publishes each post only when it falls due.' },
+        { id: 'pub', r: 4, l: 0, t: 'io', label: 'Publish', sub: 'Meta Graph API', cap: 'Posts go live on Facebook and Instagram through Meta’s Graph API.' }
+      ],
+      edges: [['img', 'vis'], ['vis', 'q'], ['q', 'due'], ['due', 'pub']]
+    }
+  },
+
+  'deen': {
+    n: '12', kind: 'Side build', cat: 'Open-Source', title: 'Deen',
+    summary: 'A multilingual Islamic knowledge assistant in English, Bengali and Arabic that answers from the Quran and Hadith with RAG and cites every claim.',
+    problem: 'People looking for answers from the Quran and Hadith need sources they can verify, in their own language.',
+    pains: [],
+    impact: ['Answers in English, Bengali and Arabic, with full right-to-left support', 'Every claim cited with its source and hadith grade', 'One click from an answer to the exact page in the built-in reader', 'Prayer-time and zakat tools alongside'],
+    stack: ['Python', 'FastAPI', 'RAG', 'Pinecone', 'Groq', 'Redis', 'pdf.js'],
+    links: [['GitHub repo', GH + 'Deen']],
+    diagram: {
+      title: 'Retrieval-grounded, cited answers',
+      nodes: [
+        { id: 'q', r: 0, l: 0, t: 'io', label: 'Question', sub: 'EN · BN · AR (RTL)', cap: 'Ask in English, Bengali or Arabic, with full right-to-left support.' },
+        { id: 'ret', r: 1, l: 0, t: 'store', label: 'RAG retrieval', sub: 'Pinecone · Quran + Hadith', cap: 'Relevant Quran and Hadith passages are retrieved from a Pinecone index.' },
+        { id: 'llm', r: 2, l: 0, t: 'llm', label: 'Grounded answer', sub: 'Groq', cap: 'A Groq-hosted model answers from the retrieved sources.' },
+        { id: 'cite', r: 3, l: 0, t: 'gate', label: 'Cite every claim', sub: 'source + hadith grade', cap: 'Every claim carries its source and, for hadith, its grade.' },
+        { id: 'pdf', r: 4, l: 0, t: 'io', label: 'Answer + reader', sub: 'jump to PDF page', cap: 'Answers link to the exact page in a built-in pdf.js reader, alongside prayer-time and zakat tools.' }
+      ],
+      edges: [['q', 'ret'], ['ret', 'llm'], ['llm', 'cite'], ['cite', 'pdf']]
+    }
+  },
+
+  'aethoria': {
+    n: '13', kind: 'Side build', cat: 'Game', title: 'Aethoria',
+    summary: 'A zero-dependency real-time strategy game written as a single HTML file in plain JavaScript, with a hand-painted, animated Canvas 2D world.',
+    problem: 'A constraint exercise: build a complete real-time strategy game with no engine, no libraries and no asset files.',
+    pains: [],
+    impact: ['Seeded procedural maps, an AI opponent and fog of war', 'A* pathfinding across land and water', 'A hand-painted, animated Canvas 2D world', 'All sound and music synthesised with the Web Audio API'],
+    stack: ['JavaScript', 'HTML5 Canvas', 'Web Audio API', 'A* pathfinding', 'Procedural generation'],
+    links: [['Play the live demo', 'https://aminul1993.github.io/Aethoria/'], ['GitHub repo', GH + 'Aethoria']],
+    diagram: {
+      title: 'One file, no engine, no assets',
+      nodes: [
+        { id: 'seed', r: 0, l: 0, t: 'io', label: 'Seeded map', sub: 'procedural generation', cap: 'Every match starts from a seed, so procedural maps are reproducible.' },
+        { id: 'state', r: 1, l: 0, t: 'proc', label: 'Game state', sub: 'real-time simulation', cap: 'A real-time simulation in plain JavaScript, with no engine and no dependencies.' },
+        { id: 'ai', r: 2, l: -1, t: 'proc', label: 'AI opponent', sub: 'computer player', cap: 'A built-in AI opponent to play against.' },
+        { id: 'path', r: 2, l: 0, t: 'proc', label: 'A* pathfinding', sub: 'land + water', cap: 'A* pathfinding routes units across both land and water.' },
+        { id: 'fog', r: 2, l: 1, t: 'gate', label: 'Fog of war', sub: 'visibility', cap: 'Fog of war hides whatever your units can’t see.' },
+        { id: 'draw', r: 3, l: -0.5, t: 'proc', label: 'Canvas 2D', sub: 'hand-painted, animated', cap: 'A hand-painted, animated world drawn with the Canvas 2D API.' },
+        { id: 'snd', r: 3, l: 0.5, t: 'proc', label: 'Web Audio synth', sub: 'no audio files', cap: 'All sound and music are synthesised live with the Web Audio API; there are no audio files.' },
+        { id: 'html', r: 4, l: 0, t: 'io', label: 'One HTML file', sub: 'zero dependencies', cap: 'Ships as a single HTML file, playable in any modern browser.' }
+      ],
+      edges: [['seed', 'state'], ['state', 'ai'], ['state', 'path'], ['state', 'fog'], ['state', 'snd', { bend: 'src' }], ['ai', 'draw'], ['path', 'draw'], ['fog', 'draw'], ['draw', 'html'], ['snd', 'html']]
+    }
+  }
+};
+
+/* ==========================================================================
+   Helpers
+   ========================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const NS = 'http://www.w3.org/2000/svg';
+const r1 = v => Math.round(v * 10) / 10;
+const svgEl = (tag, attrs, parent) => {
+  const n = document.createElementNS(NS, tag);
+  if (attrs) for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+};
+const htmlEl = (tag, props, text) => {
+  const n = document.createElement(tag);
+  if (props) Object.assign(n, props);
+  if (text != null) n.textContent = text;
+  return n;
+};
+const TYPE_NAME = { io: 'Input / output', proc: 'Process', llm: 'Model / LLM', gate: 'Gate / guard', store: 'Data store', human: 'Human review' };
+const TYPE_COLOR = { io: '#94a3b8', proc: '#5eead4', llm: '#c4b5fd', gate: '#fbbf24', store: '#7dd3fc', human: '#fda4af' };
+
+/* ==========================================================================
+   Diagram layout: ranks/lanes → coordinates. Geometry is computed on an
+   abstract (u = along the flow, v = across lanes) plane, then mapped to x/y
+   for either orientation. The viewBox matches the available width so text
+   renders at true size; it still scales fluidly between re-renders.
+   ========================================================================== */
+const measureCtx = document.createElement('canvas').getContext('2d');
+const FONT_SANS = getComputedStyle(document.body).fontFamily;
+const FONT_MONO = getComputedStyle(document.documentElement).getPropertyValue('--mono').trim() || 'monospace';
+function textWidth(text, font) { measureCtx.font = font; return measureCtx.measureText(text).width; }
+function wrapWords(text, maxPx, font) {
+  const lines = [];
+  let cur = '';
+  for (const w of String(text).split(/\s+/)) {
+    const t = cur ? cur + ' ' + w : w;
+    if (!cur || textWidth(t, font) <= maxPx) cur = t;
+    else { lines.push(cur); cur = w; }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function layoutDiagram(d, availW) {
+  const nodes = d.nodes.map(n => ({ ...n }));
+  const byId = new Map(nodes.map(n => [n.id, n]));
+  const edges = d.edges.map(([a, b, o]) => ({ a: byId.get(a), b: byId.get(b), ...(o || {}) }));
+  const nR = Math.max(...nodes.map(n => n.r)) + 1;
+  const minL = Math.min(...nodes.map(n => n.l));
+  const maxL = Math.max(...nodes.map(n => n.l));
+  const loopNeg = edges.some(e => e.loop === -1);
+  const loopPos = edges.some(e => e.loop === 1);
+  const P = availW < 420 ? 8 : 12;
+  const GAP_H = 28;                       // gap between ranks (horizontal)
+  const colW = (availW - 2 * P) / nR;
+  const horiz = availW >= 640 && colW - GAP_H >= 92;
+
+  // Which lanes do long edges pass through, per rank? (Keeps widened nodes clear.)
+  const perRank = {};
+  nodes.forEach(n => { perRank[n.r] = (perRank[n.r] || 0) + 1; });
+  const passing = {};
+  edges.forEach(e => {
+    if (e.loop || e.b.r - e.a.r < 2) return;
+    for (let r = e.a.r + 1; r < e.b.r; r++) (passing[r] = passing[r] || new Set()).add(e.bend === 'src' ? e.b.l : e.a.l);
+  });
+
+  let gapU, compact = false;
+  if (horiz) {
+    gapU = GAP_H;
+    nodes.forEach(n => { n.w = colW - GAP_H; n.cu = P + colW * (n.r + 0.5); });
+  } else {
+    gapU = 34;
+    const W = Math.min(availW, 520);
+    const left = P + (loopNeg ? 28 : 0);
+    const right = W - P - (loopPos ? 28 : 0);
+    const laneStep = (right - left) / (maxL - minL + 1);
+    const gv = laneStep < 110 ? 10 : 14;
+    compact = laneStep < 120;
+    nodes.forEach(n => {
+      n.cv = left + (n.l - minL + 0.5) * laneStep;
+      let w = laneStep - gv;
+      if (perRank[n.r] === 1 && !passing[n.r]) {
+        const room = 2 * Math.min(n.cv - left, right - n.cv);
+        w = Math.max(w, Math.min(room, 300));
+      }
+      n.w = w;
+    });
+  }
+
+  const F = compact
+    ? { lf: `600 11.5px ${FONT_SANS}`, llh: 14, sf: `9.5px ${FONT_MONO}`, slh: 12 }
+    : { lf: `600 12.5px ${FONT_SANS}`, llh: 15, sf: `10.5px ${FONT_MONO}`, slh: 13 };
+  nodes.forEach(n => {
+    const px = n.t === 'gate' ? (compact ? 14 : 17) : (n.t === 'llm' || n.t === 'human') ? 14 : 9;
+    const inner = Math.max(30, n.w - 2 * px);
+    n.lines = wrapWords(n.label, inner, F.lf);
+    n.subs = n.sub ? wrapWords(n.sub, inner, F.sf) : [];
+  });
+  const textH = n => n.lines.length * F.llh + (n.subs.length ? 3 + n.subs.length * F.slh : 0);
+  const H = Math.max(44, Math.max(...nodes.map(textH)) + 20);
+  nodes.forEach(n => { n.h = H; });
+  if (horiz) nodes.forEach(n => { n.cv = n.l * (H + 28); });
+  else nodes.forEach(n => { n.cu = P + n.r * (H + gapU) + H / 2; });
+
+  nodes.forEach(n => {
+    n.su = horiz ? n.w : n.h;           // size along the flow
+    n.sv = horiz ? n.h : n.w;           // size across lanes
+    const cx = horiz ? n.cu : n.cv, cy = horiz ? n.cv : n.cu;
+    n.x = cx - n.w / 2; n.y = cy - n.h / 2;
+  });
+
+  const xy = (u, v) => (horiz ? { x: u, y: v } : { x: v, y: u });
+  edges.forEach(e => {
+    const A = e.a, B = e.b;
+    let pts;
+    if (e.loop) {                        // feedback arc around everything in between
+      const s = e.loop, lo = Math.min(A.r, B.r), hi = Math.max(A.r, B.r);
+      const span = nodes.filter(n => n.r >= lo && n.r <= hi);
+      const apex = s < 0 ? Math.min(...span.map(n => n.cv - n.sv / 2)) - 18 : Math.max(...span.map(n => n.cv + n.sv / 2)) + 18;
+      pts = [[A.cu, A.cv + s * A.sv / 2], [A.cu, apex], [B.cu, apex], [B.cu, B.cv + s * B.sv / 2]];
+      e.lab = xy((A.cu + B.cu) / 2, apex);
+    } else if (A.r === B.r) {            // lateral hand-off within a rank
+      const s = Math.sign(B.cv - A.cv) || 1;
+      pts = [[A.cu, A.cv + s * A.sv / 2], [B.cu, B.cv - s * B.sv / 2]];
+    } else {                             // forward, orthogonal with one bend
+      const S = [A.cu + A.su / 2, A.cv], E = [B.cu - B.su / 2, B.cv];
+      if (Math.abs(A.cv - B.cv) < 0.5) pts = [S, E];
+      else {
+        const ub = e.bend === 'src' ? S[0] + gapU / 2 : E[0] - gapU / 2;
+        pts = [S, [ub, A.cv], [ub, B.cv], E];
+      }
+    }
+    e.pts = pts.map(([u, v]) => xy(u, v));
+  });
+
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  const add = (x, y) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); };
+  nodes.forEach(n => { add(n.x - 5, n.y - 5); add(n.x + n.w + 5, n.y + n.h + 5); });
+  edges.forEach(e => {
+    e.pts.forEach(p => add(p.x, p.y));
+    if (e.lab && e.label) {
+      const tw = e.label.length * 6.2 + 10;
+      if (horiz) { add(e.lab.x - tw / 2, e.lab.y - 9); add(e.lab.x + tw / 2, e.lab.y + 9); }
+      else { add(e.lab.x - 9, e.lab.y - tw / 2); add(e.lab.x + 9, e.lab.y + tw / 2); }
+    }
+  });
+  const pad = 4;
+  const vb = { x: x0 - pad, y: y0 - pad, w: x1 - x0 + 2 * pad, h: y1 - y0 + 2 * pad };
+  return { nodes, edges, horiz, compact, vb };
+}
+
+function roundedPath(pts, radius = 8) {
+  const q = pts.map(p => ({ x: p.x, y: p.y }));
+  const n = q.length;
+  const a = q[n - 2], b = q[n - 1];
+  const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+  const cut = Math.min(4, len / 2);       // stop short so the arrowhead owns the tip
+  q[n - 1] = { x: b.x - (b.x - a.x) / len * cut, y: b.y - (b.y - a.y) / len * cut };
+  let d = `M${r1(q[0].x)},${r1(q[0].y)}`;
+  for (let i = 1; i < n - 1; i++) {
+    const p0 = q[i - 1], p1 = q[i], p2 = q[i + 1];
+    const d1 = Math.hypot(p1.x - p0.x, p1.y - p0.y), d2 = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+    const rr = Math.min(radius, d1 / 2, d2 / 2);
+    if (rr < 0.5) { d += ` L${r1(p1.x)},${r1(p1.y)}`; continue; }
+    const ax = p1.x + (p0.x - p1.x) / d1 * rr, ay = p1.y + (p0.y - p1.y) / d1 * rr;
+    const bx = p1.x + (p2.x - p1.x) / d2 * rr, by = p1.y + (p2.y - p1.y) / d2 * rr;
+    d += ` L${r1(ax)},${r1(ay)} Q${r1(p1.x)},${r1(p1.y)} ${r1(bx)},${r1(by)}`;
+  }
+  return d + ` L${r1(q[n - 1].x)},${r1(q[n - 1].y)}`;
+}
+
+function arrowHead(p0, p1) {
+  const dx = p1.x - p0.x, dy = p1.y - p0.y, len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len, uy = dy / len, bx = p1.x - ux * 7, by = p1.y - uy * 7;
+  return `${r1(p1.x)},${r1(p1.y)} ${r1(bx - uy * 4)},${r1(by + ux * 4)} ${r1(bx + uy * 4)},${r1(by - ux * 4)}`;
+}
+
+function nodeShape(n, g) {
+  const { x, y, w, h } = n;
+  let el;
+  if (n.t === 'io') el = svgEl('rect', { x: r1(x), y: r1(y), width: r1(w), height: r1(h), rx: Math.min(h / 2, 18) });
+  else if (n.t === 'gate') {
+    const k = 10;
+    el = svgEl('path', { d: `M${r1(x + k)},${r1(y)} H${r1(x + w - k)} L${r1(x + w)},${r1(y + h / 2)} L${r1(x + w - k)},${r1(y + h)} H${r1(x + k)} L${r1(x)},${r1(y + h / 2)} Z` });
+  } else if (n.t === 'store') {
+    const ry = 5, rx = r1(w / 2);
+    el = svgEl('path', { d: `M${r1(x)},${r1(y + ry)} A${rx},${ry} 0 0 1 ${r1(x + w)},${r1(y + ry)} V${r1(y + h - ry)} A${rx},${ry} 0 0 1 ${r1(x)},${r1(y + h - ry)} Z M${r1(x)},${r1(y + ry)} A${rx},${ry} 0 0 0 ${r1(x + w)},${r1(y + ry)}` });
+  } else el = svgEl('rect', { x: r1(x), y: r1(y), width: r1(w), height: r1(h), rx: 7 });
+  el.setAttribute('class', 'shape');
+  g.appendChild(el);
+  // Small corner glyphs so types never rely on colour alone.
+  const gx = x + w - 10, gy = y + 10;
+  if (n.t === 'llm') svgEl('path', { class: 'glyph', d: `M${r1(gx)},${r1(gy - 4.5)} l1.2,3.3 3.3,1.2 -3.3,1.2 -1.2,3.3 -1.2,-3.3 -3.3,-1.2 3.3,-1.2 z` }, g);
+  if (n.t === 'human') {
+    svgEl('circle', { class: 'glyph', cx: r1(gx), cy: r1(gy - 2), r: 2.3 }, g);
+    svgEl('path', { class: 'glyph-s', d: `M${r1(gx - 4)},${r1(gy + 5)} a4,3.6 0 0 1 8,0` }, g);
+  }
+}
+
+function buildSvg(L, d, order) {
+  const svg = svgEl('svg', {
+    class: 'dg' + (L.compact ? ' compact' : ''),
+    viewBox: `${r1(L.vb.x)} ${r1(L.vb.y)} ${r1(L.vb.w)} ${r1(L.vb.h)}`,
+    width: r1(L.vb.w), height: r1(L.vb.h),
+    role: 'group', 'aria-label': `${d.title}: interactive diagram with ${L.nodes.length} stages`
+  });
+  svg.style.maxWidth = r1(L.vb.w) + 'px';
+  const gE = svgEl('g', { class: 'edges', 'aria-hidden': 'true' }, svg);
+  const gN = svgEl('g', { class: 'nodes' }, svg);
+
+  L.edges.forEach(e => {
+    const g = svgEl('g', { class: 'edge' + (e.alt ? ' alt' : '') + (e.loop ? ' loop' : ''), 'data-a': e.a.id, 'data-b': e.b.id }, gE);
+    svgEl('path', { d: roundedPath(e.pts) }, g);
+    const n = e.pts.length;
+    svgEl('polygon', { points: arrowHead(e.pts[n - 2], e.pts[n - 1]) }, g);
+    if (e.label && e.lab) {
+      const t = svgEl('text', { class: 'elbl', x: r1(e.lab.x), y: r1(e.lab.y), 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g);
+      if (!L.horiz) t.setAttribute('transform', `rotate(-90 ${r1(e.lab.x)} ${r1(e.lab.y)})`);
+      t.textContent = e.label;
+    }
+  });
+
+  const F = L.compact ? { llh: 14, slh: 12, lb: 10.8, sb: 9 } : { llh: 15, slh: 13, lb: 11.6, sb: 10 };
+  const sorted = order.map(id => L.nodes.find(n => n.id === id));
+  sorted.forEach((n, i) => {
+    const g = svgEl('g', {
+      class: `node t-${n.t}`, tabindex: '0', role: 'button', 'data-id': n.id,
+      'aria-label': `Stage ${i + 1} of ${sorted.length}: ${n.label} (${TYPE_NAME[n.t]}). ${n.cap}`
+    }, gN);
+    svgEl('rect', { class: 'ring', x: r1(n.x - 4), y: r1(n.y - 4), width: r1(n.w + 8), height: r1(n.h + 8), rx: 11 }, g);
+    nodeShape(n, g);
+    const blockH = n.lines.length * F.llh + (n.subs.length ? 3 + n.subs.length * F.slh : 0);
+    const top = n.y + n.h / 2 - blockH / 2 + (n.t === 'store' ? 3 : 0);
+    const cx = r1(n.x + n.w / 2);
+    const lbl = svgEl('text', { class: 'lbl', 'text-anchor': 'middle' }, g);
+    n.lines.forEach((ln, k) => { svgEl('tspan', { x: cx, y: r1(top + F.lb + k * F.llh) }, lbl).textContent = ln; });
+    if (n.subs.length) {
+      const sub = svgEl('text', { class: 'sub', 'text-anchor': 'middle' }, g);
+      const st = top + n.lines.length * F.llh + 3;
+      n.subs.forEach((ln, k) => { svgEl('tspan', { x: cx, y: r1(st + F.sb + k * F.slh) }, sub).textContent = ln; });
+    }
+  });
+  return svg;
+}
+
+/* ==========================================================================
+   Case-study modal + diagram interaction
+   ========================================================================== */
+const modal = $('#case-modal');
+const wrap = $('#dg-wrap');
+const tip = $('#dg-tip');
+const statusEl = $('#dg-status');
+const liveEl = $('#dg-live');
+const M = { c: null, d: null, L: null, svg: null, order: [], hover: null, focus: null, pin: null, lastW: 0, raf: 0, trigger: null, prevHash: '', downOnBackdrop: false };
+
+const activeId = () => M.hover || M.focus || M.pin;
+
+function ancestors(id) {
+  const set = new Set([id]), stack = [id];
+  while (stack.length) {
+    const cur = stack.pop();
+    for (const [a, b, o] of M.d.edges) if (!(o && o.loop) && b === cur && !set.has(a)) { set.add(a); stack.push(a); }
+  }
+  return set;
+}
+
+function renderDiagram() {
+  if (!M.d) return;
+  const cs = getComputedStyle(wrap);
+  const avail = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  M.lastW = wrap.clientWidth;
+  const focusedId = M.svg && M.svg.contains(document.activeElement) ? document.activeElement.dataset.id : null;
+  M.L = layoutDiagram(M.d, avail);
+  const svg = buildSvg(M.L, M.d, M.order);
+  if (M.svg) M.svg.replaceWith(svg); else wrap.insertBefore(svg, tip);
+  M.svg = svg;
+  if (focusedId) { const n = svg.querySelector(`[data-id="${focusedId}"]`); if (n) n.focus({ preventScroll: true }); }
+  applyState();
+}
+
+function applyState() {
+  if (!M.svg) return;
+  const id = activeId();
+  M.svg.classList.toggle('has-active', !!id);
+  const on = id ? ancestors(id) : new Set();
+  const next = new Set();
+  if (id) for (const [a, b, o] of M.d.edges) if (a === id && !(o && o.loop)) next.add(b);
+  $$('.node', M.svg).forEach(g => {
+    const nid = g.dataset.id;
+    g.classList.toggle('on', on.has(nid));
+    g.classList.toggle('next', !on.has(nid) && next.has(nid));
+    g.classList.toggle('active', nid === id);
+    g.setAttribute('aria-pressed', String(nid === M.pin));
+  });
+  $$('.edge', M.svg).forEach(g => {
+    const a = g.dataset.a, b = g.dataset.b;
+    const isOn = on.has(a) && on.has(b);
+    g.classList.toggle('on', isOn);
+    g.classList.toggle('next', !isOn && a === id && next.has(b));
+  });
+  const idx = id ? M.order.indexOf(id) : -1;
+  const node = id ? M.d.nodes.find(n => n.id === id) : null;
+  statusEl.replaceChildren(
+    htmlEl('span', { className: 'mono' }, idx >= 0 ? `Stage ${idx + 1}/${M.order.length}` : 'Stage –'),
+    document.createTextNode(node ? node.label : 'Step through the pipeline, or select any stage.')
+  );
+  if (node) showTip(node); else hideTip();
+}
+
+function showTip(src) {
+  const n = M.L && M.L.nodes.find(k => k.id === src.id);
+  if (!n) return hideTip();
+  tip.style.setProperty('--c', TYPE_COLOR[n.t]);
+  tip.replaceChildren(htmlEl('span', { className: 'tip-type' }, TYPE_NAME[n.t]), htmlEl('strong', null, n.label), htmlEl('p', null, n.cap));
+  tip.hidden = false;
+  const wr = wrap.getBoundingClientRect(), sr = M.svg.getBoundingClientRect();
+  const s = sr.width / M.L.vb.w;
+  const ox = sr.left - wr.left - wrap.clientLeft, oy = sr.top - wr.top - wrap.clientTop;
+  const nx = ox + (n.x - M.L.vb.x) * s, ny = oy + (n.y - M.L.vb.y) * s, nw = n.w * s, nh = n.h * s;
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  const left = Math.max(6, Math.min(nx + nw / 2 - tw / 2, wrap.clientWidth - tw - 6));
+  let top = ny - th - 10;
+  if (top < 4) top = ny + nh + 10;
+  tip.style.left = r1(left) + 'px';
+  tip.style.top = r1(top) + 'px';
+  requestAnimationFrame(() => tip.classList.add('show'));
+}
+function hideTip() { tip.classList.remove('show'); tip.hidden = true; }
+
+function announce(id) {
+  const i = M.order.indexOf(id), n = M.d.nodes.find(k => k.id === id);
+  liveEl.textContent = n ? `Stage ${i + 1} of ${M.order.length}: ${n.label}. ${n.cap}` : '';
+}
+
+function setPin(id, { scroll = false } = {}) {
+  M.pin = id;
+  if (id) announce(id);
+  applyState();
+  if (id && scroll) {
+    const g = M.svg.querySelector(`[data-id="${id}"]`);
+    if (g) g.scrollIntoView({ block: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    setTimeout(applyState, reduceMotion.matches ? 0 : 320);   // re-anchor the tooltip after scrolling
+  }
+}
+
+// Pointer, keyboard and focus handling (delegated, survives re-renders).
+wrap.addEventListener('pointerover', e => {
+  if (e.pointerType === 'touch') return;
+  const g = e.target.closest && e.target.closest('.node');
+  if (g && M.hover !== g.dataset.id) { M.hover = g.dataset.id; applyState(); }
+});
+wrap.addEventListener('pointerout', e => {
+  if (e.pointerType === 'touch') return;
+  const g = e.target.closest && e.target.closest('.node');
+  if (g && !(e.relatedTarget && g.contains(e.relatedTarget))) { M.hover = null; applyState(); }
+});
+wrap.addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('.node')) e.preventDefault(); });
+wrap.addEventListener('click', e => {
+  const g = e.target.closest && e.target.closest('.node');
+  if (g) setPin(M.pin === g.dataset.id ? null : g.dataset.id);
+  else if (M.pin) setPin(null);
+});
+wrap.addEventListener('keydown', e => {
+  const g = e.target.closest && e.target.closest('.node');
+  if (!g) return;
+  const id = g.dataset.id;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPin(M.pin === id ? null : id); }
+  else if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(e.key)) {
+    e.preventDefault();
+    const dir = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
+    const i = (M.order.indexOf(id) + dir + M.order.length) % M.order.length;
+    const t = M.svg.querySelector(`[data-id="${M.order[i]}"]`);
+    if (t) t.focus();
+  }
+});
+wrap.addEventListener('focusin', e => {
+  const g = e.target.closest && e.target.closest('.node');
+  if (g) { M.focus = g.dataset.id; applyState(); }
+});
+wrap.addEventListener('focusout', e => {
+  if (!(e.relatedTarget && M.svg && M.svg.contains(e.relatedTarget))) { M.focus = null; applyState(); }
+});
+$$('[data-step]').forEach(b => b.addEventListener('click', () => {
+  const dir = Number(b.dataset.step), cur = activeId();
+  const i = M.order.indexOf(cur);
+  const nextI = i < 0 ? (dir > 0 ? 0 : M.order.length - 1) : (i + dir + M.order.length) % M.order.length;
+  M.hover = null;
+  setPin(M.order[nextI], { scroll: true });
+}));
+
+if ('ResizeObserver' in window) {
+  new ResizeObserver(() => {
+    if (!modal.open || !M.d || Math.abs(wrap.clientWidth - M.lastW) < 2) return;
+    cancelAnimationFrame(M.raf);
+    M.raf = requestAnimationFrame(renderDiagram);
+  }).observe(wrap);
+}
+
+function fillModal(c) {
+  const side = c.kind !== 'Case study';
+  $('#m-kicker').textContent = `${c.kind} ${c.n} · ${c.cat}`;
+  $('#m-title').textContent = c.title;
+  $('#m-summary').textContent = c.summary;
+  $('#m-dg-title').textContent = c.diagram.title;
+  $('#m-problem-h').textContent = side ? 'Why it exists' : 'Business problem';
+  $('#m-impact-h').textContent = side ? 'Highlights' : 'Business impact';
+  $('#m-problem').textContent = c.problem;
+  $('#m-pains').replaceChildren(...c.pains.map(p => htmlEl('li', null, p)));
+  $('#m-pains').hidden = !c.pains.length;
+  $('#m-impact').replaceChildren(...c.impact.map(p => htmlEl('li', null, p)));
+  $('#m-stack').replaceChildren(...c.stack.map(p => htmlEl('li', null, p)));
+  const links = c.links.map(([label, href], i) => {
+    const a = htmlEl('a', { className: 'btn btn-sm' + (i === 0 ? ' btn-inspect' : ''), href, target: '_blank', rel: 'noopener' }, label + ' ↗');
+    return a;
+  });
+  if (!links.length) links.push(htmlEl('p', { className: 'note' }, 'Internal client project: no public repository or write-up.'));
+  $('#m-links').replaceChildren(...links);
+  const byId = new Map(c.diagram.nodes.map(n => [n.id, n]));
+  $('#m-steps').replaceChildren(...M.order.map(id => {
+    const n = byId.get(id), li = htmlEl('li');
+    li.append(htmlEl('strong', null, n.label), document.createTextNode(` (${TYPE_NAME[n.t]}). `), htmlEl('span', null, n.cap));
+    return li;
+  }));
+  $('.as-text', modal).open = false;
+}
+
+function openCase(id, trigger) {
+  const c = CASES[id];
+  if (!c) return;
+  M.c = c; M.d = c.diagram; M.hover = M.focus = M.pin = null;
+  M.order = [...c.diagram.nodes].sort((a, b) => a.r - b.r || a.l - b.l).map(n => n.id);
+  M.trigger = trigger || document.activeElement;
+  if (M.svg) { M.svg.remove(); M.svg = null; }
+  hideTip();
+  liveEl.textContent = '';
+  fillModal(c);
+  if (!modal.open) modal.showModal();
+  document.body.classList.add('modal-open');
+  modal.scrollTop = 0;
+  $('.modal-body', modal).scrollTop = 0;
+  renderDiagram();
+  if (!/^#case-/.test(location.hash)) M.prevHash = location.hash;
+  history.replaceState(null, '', '#case-' + id);
+}
+
+modal.addEventListener('close', () => {
+  document.body.classList.remove('modal-open');
+  hideTip();
+  M.d = null;
+  history.replaceState(null, '', location.pathname + location.search + (M.prevHash || ''));
+  if (M.trigger && document.contains(M.trigger)) M.trigger.focus({ preventScroll: true });
+});
+modal.addEventListener('pointerdown', e => { M.downOnBackdrop = e.target === modal; });
+modal.addEventListener('click', e => { if (e.target === modal && M.downOnBackdrop) modal.close(); });
+$('[data-close]', modal).addEventListener('click', () => modal.close());
+
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-case]');
+  if (b) openCase(b.dataset.case, b);
+});
+function openFromHash() {
+  const m = location.hash.match(/^#case-([\w-]+)$/);
+  if (m && CASES[m[1]]) { M.prevHash = '#projects'; openCase(m[1], $(`[data-case="${m[1]}"]`)); }
+}
+window.addEventListener('hashchange', openFromHash);
+
+/* ==========================================================================
+   Page chrome: header, navigation, filters, clipboard, print
+   ========================================================================== */
+$$('[data-year]').forEach(n => { n.textContent = new Date().getFullYear(); });
+
+const header = $('.site-header');
+const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// Mobile menu
+const toggle = $('.nav-toggle');
+const setNav = open => {
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  header.classList.toggle('nav-open', open);
+};
+toggle.addEventListener('click', () => setNav(toggle.getAttribute('aria-expanded') !== 'true'));
+$$('#nav-menu a, #nav-menu button').forEach(a => a.addEventListener('click', () => setNav(false)));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && header.classList.contains('nav-open')) { setNav(false); toggle.focus(); }
+});
+window.matchMedia('(min-width: 821px)').addEventListener('change', e => { if (e.matches) setNav(false); });
+
+// Active section highlighting
+const navLinks = $$('.nav-links a[href^="#"]');
+const setCurrent = id => navLinks.forEach(a => {
+  if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
+  else a.removeAttribute('aria-current');
+});
+const watched = ['top', 'skills', 'projects', 'resume', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) setCurrent(en.target.id); });
+  }, { rootMargin: '-42% 0px -52% 0px' });
+  watched.forEach(s => io.observe(s));
+}
+window.addEventListener('scroll', () => {
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) setCurrent('contact');
+}, { passive: true });
+
+// Project filters
+const filterBtns = $$('.filter');
+const items = $$('#projects [data-cat]');
+const groups = $$('#projects [data-group]');
+const filterStatus = $('#filter-status');
+filterBtns.forEach(b => {
+  const f = b.dataset.filter;
+  const n = f === 'all' ? items.length : items.filter(it => it.dataset.cat.split(' ').includes(f)).length;
+  const c = $('.count', b); if (c) c.textContent = n;
+  b.addEventListener('click', () => applyFilter(f, b));
+});
+function applyFilter(f, btn) {
+  filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  let shown = 0;
+  items.forEach(it => {
+    const show = f === 'all' || it.dataset.cat.split(' ').includes(f);
+    it.hidden = !show;
+    if (show) shown++;
+  });
+  groups.forEach(g => { g.hidden = !g.querySelector('[data-cat]:not([hidden])'); });
+  filterStatus.textContent = `Showing ${shown} ${shown === 1 ? 'project' : 'projects'}${f === 'all' ? '' : ' in ' + btn.firstChild.textContent.trim()}.`;
+}
+
+// Copy email to clipboard
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+  } catch (err) { /* fall through to the legacy path */ }
+  const ta = htmlEl('textarea', { value: text });
+  ta.setAttribute('readonly', '');
+  Object.assign(ta.style, { position: 'fixed', top: '0', left: '0', opacity: '0' });
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+  ta.remove();
+  return ok;
+}
+$$('[data-copy]').forEach(btn => {
+  const label = $('.copy-label', btn), status = $('#copy-status');
+  let timer = 0;
+  btn.addEventListener('click', async () => {
+    const ok = await copyText(btn.dataset.copy);
+    btn.classList.toggle('copied', ok);
+    label.textContent = ok ? 'Copied!' : 'Press Ctrl+C';
+    status.textContent = ok ? 'Email address copied to clipboard.' : 'Copy failed. Select the address and copy it manually.';
+    clearTimeout(timer);
+    timer = setTimeout(() => { btn.classList.remove('copied'); label.textContent = 'Copy'; status.textContent = ''; }, 2400);
+  });
+});
+
+// Resume: print-to-PDF, plus a hosted resume.pdf link when one exists
+const baseTitle = document.title;
+window.addEventListener('beforeprint', () => { document.title = 'Aminul Islam — Resume'; });
+window.addEventListener('afterprint', () => { document.title = baseTitle; });
+$$('[data-print]').forEach(b => b.addEventListener('click', () => {
+  if (modal.open) modal.close();
+  window.print();
+}));
+if (/^https?:$/.test(location.protocol)) {
+  const where = (location.host + location.pathname).replace(/index\.html$/, '').replace(/\/$/, '');
+  $$('[data-print-url]').forEach(n => { n.textContent = where; n.hidden = false; });
+  fetch('resume.pdf', { method: 'HEAD', cache: 'no-store' })
+    .then(r => {
+      const type = r.headers.get('content-type') || '';
+      if (r.ok && !/text\/html/i.test(type)) $$('[data-resume-pdf]').forEach(a => { a.hidden = false; });
+    })
+    .catch(() => {});
+}
+
+openFromHash();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-18T07:00:50.477Z",
+        "reason": "Section top rules are full-width dividers with >=64px padding-block before any content; nothing is flush."
+      }
+    ]
+  }
+}
