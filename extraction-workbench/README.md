@@ -177,7 +177,7 @@ The current implementation is deliberately thin: a Django view, a schema-introsp
 | Validation | JSON-shape parsing only | Re-run the target DRF serializer for field-level and business-rule validation, plus confidence scoring |
 | Monitoring | Standard Django error responses | Structured logging, per-extraction audit rows, model-latency/error dashboards |
 
-![Extraction Workbench AWS AI Architecture](Extraction%20Workbench%20AWS%20AI%20Architecture.png)
+![Extraction Workbench System Architecture](Extraction%20Workbench%20System%20Architecture.png)
 
 ![Extraction Workbench Data Flow](Extraction%20Workbench%20Data%20Flow.png)
 
