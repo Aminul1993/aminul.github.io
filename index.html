@@ -35,7 +35,9 @@
    Base
    ========================================================================== */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px);-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 16px);-webkit-text-size-adjust:100%;scrollbar-gutter:stable;scrollbar-color:var(--line-2) var(--bg)}
+h1,h2,h3,h4{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
 body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 body.modal-open{overflow:hidden}
 [hidden]{display:none!important}
@@ -91,12 +93,12 @@ p{margin:0}
 .nav-toggle{display:none}
 @media (max-width:820px){
   .nav-toggle{display:inline-grid}
-  .nav-menu{position:absolute;top:var(--header-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:10px;padding:10px clamp(16px,4vw,40px) 18px;background:rgba(13,16,20,.98);border-bottom:1px solid var(--line);display:none}
+  .nav-menu{position:absolute;top:var(--header-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:10px;padding:10px clamp(16px,4vw,40px) 18px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 24px 40px -20px rgba(0,0,0,.7);display:none}
   .site-header.nav-open .nav-menu{display:flex}
   .nav-links{flex-direction:column;align-items:stretch}
   .nav-links a{padding:13px 14px;font-size:1rem}
-  .nav-links a::after{left:0;right:auto;top:12px;bottom:12px;width:2px;height:auto;transform:scaleY(0);transform-origin:top}
-  .nav-links a[aria-current]::after{transform:scaleY(1)}
+  .nav-links a::after{display:none}
+  .nav-links a[aria-current]{background:var(--surface-2)}
   .nav-menu .btn{width:100%}
 }
 
@@ -112,7 +114,7 @@ p{margin:0}
 .h1-role .dash{color:var(--accent)}
 .hero .lede{margin-top:24px;max-width:44ch;font-size:clamp(1.05rem,1.6vw,1.2rem);line-height:1.6;color:var(--text-2)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.cta-note{margin-top:12px;font:.8rem/1.5 var(--mono);color:var(--faint)}
+.cta-note{margin-top:12px;font-size:.84rem;line-height:1.5;color:var(--faint)}
 .proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:48px 0 0;border-top:1px solid var(--line)}
 .proof div{padding:18px 16px 0 0}
 .proof dt{font:600 clamp(1.35rem,2.4vw,1.75rem)/1.1 var(--mono);color:var(--text);letter-spacing:-.02em}
@@ -137,29 +139,26 @@ p{margin:0}
    ========================================================================== */
 .section{padding-block:clamp(64px,10vw,120px);border-top:1px solid var(--line)}
 .section-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px 56px;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
-.kicker{display:flex;align-items:center;gap:12px;margin:0 0 16px;font:500 .78rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.kicker::after{content:"";width:48px;height:1px;background:var(--line-2)}
 .section h2{margin:0;font:700 clamp(1.9rem,3.8vw,2.85rem)/1.08 var(--display);letter-spacing:-.03em}
 .section-lede{max-width:54ch;color:var(--muted);font-size:1.04rem}
 @media (max-width:860px){.section-head{grid-template-columns:1fr}}
 
 /* Skills matrix */
 .matrix{border-top:1px solid var(--line)}
-.matrix-row{display:grid;grid-template-columns:minmax(200px,290px) minmax(0,1fr);gap:14px 44px;padding:28px 0;border-bottom:1px solid var(--line)}
-.matrix-label .idx{font:500 .76rem/1 var(--mono);color:var(--faint)}
-.matrix-label h3{margin:8px 0 6px;font-size:1.16rem;letter-spacing:-.01em}
+.matrix-row{display:grid;grid-template-columns:minmax(200px,290px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:14px 44px;padding:28px 0;border-bottom:1px solid var(--line)}
+.matrix-label{grid-row:1 / span 2}
+.matrix-label h3{margin:0 0 6px;font-size:1.16rem;letter-spacing:-.01em}
 .matrix-label p{color:var(--muted);font-size:.92rem;line-height:1.55}
 .chips{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;list-style:none;margin:0;padding:0}
 .chips li{padding:7px 11px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);font:500 .82rem/1.2 var(--mono);color:var(--text-2)}
 .matrix .chips li.key{border-color:rgba(94,234,212,.42);color:var(--text)}
-.applied{grid-column:2;font:.78rem/1.55 var(--mono);color:var(--faint)}
+.applied{grid-column:2;align-self:start;font:.78rem/1.55 var(--mono);color:var(--faint)}
 .applied b{font-weight:500;color:var(--muted)}
-@media (max-width:720px){.matrix-row{grid-template-columns:1fr}.applied{grid-column:1}}
+@media (max-width:720px){.matrix-row{grid-template-columns:1fr;grid-template-rows:none}.matrix-label{grid-row:auto}.applied{grid-column:1}}
 .principles-title{margin:56px 0 18px;font:600 .78rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .principles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:0;padding:0;list-style:none;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .principles li{padding:24px 22px;background:var(--bg)}
-.principles .num{font:500 .76rem/1 var(--mono);color:var(--accent)}
-.principles h3{margin:12px 0 8px;font-size:1.02rem;letter-spacing:-.01em}
+.principles h4{margin:0 0 8px;font-size:1.02rem;letter-spacing:-.01em}
 .principles p{color:var(--muted);font-size:.9rem;line-height:1.55}
 @media (max-width:960px){.principles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.principles{grid-template-columns:1fr}}
@@ -172,14 +171,13 @@ p{margin:0}
 .filter[aria-pressed="true"] .count{background:rgba(13,16,20,.12);color:var(--bg)}
 [data-cat~="ai"]{--cat:var(--accent)} [data-cat~="doc"]{--cat:var(--sky)} [data-cat~="data"]{--cat:var(--amber)} [data-cat~="oss"]{--cat:var(--rose)}
 .grid-cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
-.card{position:relative;display:flex;flex-direction:column;gap:14px;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,var(--surface),rgba(21,26,33,.5));transition:border-color .25s,transform .25s var(--ease),box-shadow .25s}
-.card:hover{border-color:var(--line-2);transform:translateY(-2px);box-shadow:0 20px 44px -26px rgba(0,0,0,.85)}
+.card{position:relative;display:flex;flex-direction:column;gap:14px;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,var(--surface),rgba(21,26,33,.5));transition:border-color .25s}
+.card:hover{border-color:var(--line-2)}
 .card:not([hidden]){animation:rise .42s var(--ease) both}
-.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.card-num{font:500 .78rem/1 var(--mono);color:var(--faint)}
+.card-top{display:flex;align-items:center;gap:12px}
 .tag{display:inline-flex;align-items:center;gap:7px;font:500 .74rem/1 var(--mono);letter-spacing:.04em;color:var(--muted)}
 .tag::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--cat)}
-.card h3{margin:0;font-size:1.22rem;line-height:1.25;letter-spacing:-.015em}
+.card :is(h3,h4){margin:0;font-size:1.22rem;line-height:1.25;letter-spacing:-.015em}
 .card .sum{color:var(--muted);font-size:.94rem;line-height:1.6}
 .trace{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#0a0d11;font:.76rem/1.6 var(--mono);color:var(--text-2);overflow-wrap:anywhere}
 .trace::before{content:"$ ";color:var(--accent)}
@@ -191,17 +189,13 @@ p{margin:0}
 .builds-head p{color:var(--muted);font-size:.92rem}
 .grid-builds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:14px}
 .card.build{padding:20px;gap:11px}
-.card.build h3{font-size:1.08rem}
+.card.build h4{font-size:1.08rem}
 .card.build .sum{font-size:.88rem}
 
 /* Resume callout */
-.resume-card{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(230px,280px);gap:clamp(24px,4vw,52px);padding:clamp(24px,4vw,44px);border:1px solid var(--line-2);border-radius:20px;background:radial-gradient(600px 300px at 0% 0%,rgba(94,234,212,.09),transparent 70%),var(--surface);overflow:hidden}
-.resume-stat{display:flex;flex-direction:column;gap:10px;min-width:150px}
-.resume-stat .big{font:700 clamp(4.2rem,9vw,6.6rem)/.85 var(--display);letter-spacing:-.06em}
-.resume-stat .big span{color:var(--accent)}
-.resume-stat .cap{max-width:14ch;font:500 .8rem/1.45 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.resume-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,280px);gap:clamp(24px,4vw,52px);padding:clamp(24px,4vw,44px);border:1px solid var(--line-2);border-radius:20px;background:radial-gradient(600px 300px at 0% 0%,rgba(94,234,212,.09),transparent 70%),var(--surface);overflow:hidden}
 .resume-body h3{margin:0 0 10px;font-size:1.25rem;line-height:1.3;letter-spacing:-.015em}
-.resume-body > p{color:var(--text-2)}
+.resume-body > p{max-width:68ch;color:var(--text-2)}
 .facts{display:grid;gap:12px;margin:22px 0 0}
 .facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding-top:12px;border-top:1px solid var(--line)}
 .facts dt{font:500 .76rem/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
@@ -210,9 +204,9 @@ p{margin:0}
 .resume-actions .btn{width:100%;justify-content:flex-start}
 .resume-actions .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .resume-actions .row .btn{justify-content:center}
-.resume-actions .hint{margin-top:4px;font:.8rem/1.5 var(--mono);color:var(--faint)}
-@media (max-width:1020px){.resume-card{grid-template-columns:auto minmax(0,1fr)}.resume-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.resume-actions .row{grid-column:span 1}}
-@media (max-width:640px){.resume-card{grid-template-columns:1fr}.resume-stat{flex-direction:row;align-items:flex-end;gap:16px}.facts div{grid-template-columns:1fr;gap:4px}}
+.resume-actions .hint{margin-top:4px;font-size:.84rem;line-height:1.5;color:var(--faint)}
+@media (max-width:1020px){.resume-card{grid-template-columns:minmax(0,1fr)}.resume-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.resume-actions .row{grid-column:span 1}}
+@media (max-width:640px){.facts div{grid-template-columns:1fr;gap:4px}}
 
 /* Contact */
 .contact-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:start}
@@ -241,6 +235,8 @@ p{margin:0}
 .footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
 .footer-inner a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-2)}
 .footer-inner a:hover{color:var(--text);border-color:var(--accent)}
+.to-top{display:inline-flex;align-items:center;gap:6px;padding-block:4px}
+.to-top .ico{width:14px;height:14px}
 
 /* ==========================================================================
    Case-study modal
@@ -249,14 +245,13 @@ p{margin:0}
 .modal[open]{display:flex;flex-direction:column;animation:modal-in .3s var(--ease)}
 .modal::backdrop{background:rgba(4,6,9,.76);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px clamp(18px,3vw,32px) 18px;border-bottom:1px solid var(--line)}
-.modal-kicker{font:500 .76rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.modal-head h2{margin:8px 0 6px;font:700 clamp(1.45rem,3vw,2.1rem)/1.12 var(--display);letter-spacing:-.025em}
+.modal-head h2{margin:0;font:700 clamp(1.45rem,3vw,2.1rem)/1.12 var(--display);letter-spacing:-.025em}
+.modal-meta{margin:10px 0 12px}
 .modal-summary{max-width:78ch;color:var(--muted);font-size:.97rem}
-.modal-body{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:24px clamp(18px,3vw,32px) 34px}
+.modal-body{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-color:var(--line-2) var(--bg-2);padding:24px clamp(18px,3vw,32px) 34px}
 .arch-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:14px}
 .sub-h{margin:0 0 12px;font:600 .76rem/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.arch-head .sub-h{margin:0}
-.arch-title{margin-top:6px;font-size:1.05rem;font-weight:600}
+.arch-title{margin:0;font-size:1.1rem;line-height:1.35;font-weight:600;letter-spacing:-.01em}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;margin:0;padding:0;font:.78rem/1.2 var(--mono);color:var(--muted)}
 .legend li{display:inline-flex;align-items:center;gap:7px}
 .legend svg{width:22px;height:14px;overflow:visible}
@@ -265,7 +260,7 @@ p{margin:0}
 .stepper .icon-btn{width:40px;height:40px}
 .step-status{flex:1 1 220px;min-width:0;font-size:.9rem;color:var(--text-2)}
 .step-status .mono{margin-right:8px;font-size:.78rem;color:var(--accent)}
-.step-hint{font:.8rem/1.4 var(--mono);color:var(--faint)}
+.step-hint{font-size:.84rem;line-height:1.4;color:var(--faint)}
 .as-text{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 .as-text summary{cursor:pointer;width:fit-content;font:500 .82rem/1.4 var(--mono);color:var(--muted);border-radius:6px}
 .as-text summary:hover{color:var(--text)}
@@ -281,7 +276,7 @@ p{margin:0}
 .impact{margin-top:0}
 .impact li::before{content:"";position:absolute;left:3px;top:.38em;width:6px;height:11px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(40deg)}
 .modal-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
-.modal-links .note{font:.8rem/1.5 var(--mono);color:var(--faint)}
+.modal-links .note{font-size:.88rem;line-height:1.5;color:var(--faint)}
 @media (max-width:760px){.modal-grid{grid-template-columns:1fr}}
 @media (max-width:640px){
   .modal{width:100%;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;margin:0;border:0;border-radius:0}
@@ -315,8 +310,8 @@ p{margin:0}
 .dg .node:hover .shape{stroke-width:2;stroke-opacity:1}
 .dg .node.active .shape{stroke-width:2.4;stroke-opacity:1;filter:drop-shadow(0 0 7px var(--c))}
 .dg .edge{transition:opacity .2s}
-.dg .edge path{fill:none;stroke:#435063;stroke-width:1.5}
-.dg .edge polygon{fill:#435063}
+.dg .edge path{fill:none;stroke:#55647a;stroke-width:1.5}
+.dg .edge polygon{fill:#55647a}
 .dg .edge.alt path{stroke:#806a34;stroke-dasharray:5 4}
 .dg .edge.alt polygon{fill:#806a34}
 .dg .elbl{font-family:var(--mono);font-size:10px;font-weight:500;fill:var(--muted);paint-order:stroke;stroke:#0a0d11;stroke-width:5px;stroke-linejoin:round}
@@ -466,7 +461,6 @@ p{margin:0}
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="kicker">01 · Core skills</p>
           <h2 id="skills-title">A stack chosen for systems that have to hold up.</h2>
         </div>
         <p class="section-lede">Grouped by where each tool sits in the architecture, from agent orchestration down to the infrastructure it runs on.</p>
@@ -475,18 +469,16 @@ p{margin:0}
       <div class="matrix">
         <div class="matrix-row">
           <div class="matrix-label">
-            <span class="idx">A /</span>
             <h3>AI &amp; Agents</h3>
             <p>Agent orchestration, retrieval, and model routing across local and cloud LLMs.</p>
           </div>
           <ul class="chips" aria-label="AI and agents skills">
             <li class="key">LangGraph</li><li class="key">Model Context Protocol</li><li class="key">RAG</li><li>Hybrid vector search</li><li>Ollama</li><li>Groq</li><li>Anthropic</li><li>AWS Bedrock</li>
           </ul>
-          <p class="applied"><b>Applied in:</b> HRMS Agent · Researcher · Tender Processing · Log-Parser · AI Search Assistant</p>
+          <p class="applied"><b>Applied in:</b> HRMS Agent&nbsp;· Researcher&nbsp;· Tender Processing&nbsp;· Log-Parser&nbsp;· AI Search Assistant</p>
         </div>
         <div class="matrix-row">
           <div class="matrix-label">
-            <span class="idx">B /</span>
             <h3>Backend &amp; APIs</h3>
             <p>Production services with clean layering, authentication, and predictable contracts.</p>
           </div>
@@ -497,34 +489,32 @@ p{margin:0}
         </div>
         <div class="matrix-row">
           <div class="matrix-label">
-            <span class="idx">C /</span>
             <h3>Data &amp; Search</h3>
             <p>Streaming pipelines, analytical engines, and the stores that search depends on.</p>
           </div>
           <ul class="chips" aria-label="Data and search skills">
             <li class="key">Polars</li><li>PySpark</li><li>Kafka</li><li class="key">PostgreSQL + pgvector</li><li>Pinecone</li><li>OpenSearch</li><li>Elasticsearch</li><li>MySQL</li><li>Oracle</li>
           </ul>
-          <p class="applied"><b>Applied in:</b> Log-Parser · Pest Identification · Tender Processing · Data-lake analytics</p>
+          <p class="applied"><b>Applied in:</b> Log-Parser&nbsp;· Pest Identification&nbsp;· Tender Processing&nbsp;· Data-lake analytics</p>
         </div>
         <div class="matrix-row">
           <div class="matrix-label">
-            <span class="idx">D /</span>
             <h3>Cloud &amp; Ops</h3>
             <p>Containerised delivery, managed cloud storage, and automated testing.</p>
           </div>
           <ul class="chips" aria-label="Cloud and operations skills">
             <li class="key">Docker</li><li>AWS S3</li><li>DynamoDB</li><li>Redis</li><li>GitLab CI/CD</li><li>Playwright</li>
           </ul>
-          <p class="applied"><b>Applied in:</b> Project Management System · Pest Identification · Extraction Workbench</p>
+          <p class="applied"><b>Applied in:</b> Project Management System&nbsp;· Pest Identification&nbsp;· Extraction Workbench</p>
         </div>
       </div>
 
       <h3 class="principles-title">How I build</h3>
       <ol class="principles">
-        <li><span class="num">01</span><h3>Fail closed</h3><p>If permissions, virus scans or source files can’t be verified, the system stops rather than guesses.</p></li>
-        <li><span class="num">02</span><h3>Deterministic before generative</h3><p>Rules, SQL checks and Polars run first. LLMs add language where it helps, and every model step has a fallback.</p></li>
-        <li><span class="num">03</span><h3>Humans confirm what matters</h3><p>Mutations, low-confidence diagnoses and unverified extractions wait for a person.</p></li>
-        <li><span class="num">04</span><h3>Show the working</h3><p>Every verdict carries its sources, figures and calculation, so a reviewer can check it in seconds.</p></li>
+        <li><h4>Fail closed</h4><p>If permissions, virus scans or source files can’t be verified, the system stops rather than guesses.</p></li>
+        <li><h4>Deterministic before generative</h4><p>Rules, SQL checks and Polars run first. LLMs add language where it helps, and every model step has a fallback.</p></li>
+        <li><h4>Humans confirm what matters</h4><p>Mutations, low-confidence diagnoses and unverified extractions wait for a person.</p></li>
+        <li><h4>Show the working</h4><p>Every verdict carries its sources, figures and calculation, so a reviewer can check it in seconds.</p></li>
       </ol>
     </div>
   </section>
@@ -534,7 +524,6 @@ p{margin:0}
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="kicker">02 · Case studies</p>
           <h2 id="projects-title">Enterprise AI, built to be inspected.</h2>
         </div>
         <p class="section-lede">Nine enterprise case studies and four side builds. Each one opens an interactive pipeline diagram: hover, tap or tab through the stages to trace how data moves and where the guards sit.</p>
@@ -551,7 +540,7 @@ p{margin:0}
 
       <div class="grid-cases" data-group>
         <article class="card" data-cat="ai" id="cs-ai-search">
-          <div class="card-top"><span class="card-num">01</span><span class="tag">Enterprise AI</span></div>
+          <div class="card-top"><span class="tag">Enterprise AI</span></div>
           <h3>AI Search Assistant</h3>
           <p class="sum">A conversational layer over a multi-module enterprise PMS. A LangGraph router sends each question to self-correcting SQL, permission-filtered navigation, or rolling session recall.</p>
           <p class="trace">route → sql ↺ self-check · nav ⟂ acl · recall → answer</p>
@@ -563,7 +552,7 @@ p{margin:0}
         </article>
 
         <article class="card" data-cat="doc" id="cs-extraction">
-          <div class="card-top"><span class="card-num">02</span><span class="tag">Document &amp; Vision</span></div>
+          <div class="card-top"><span class="tag">Document &amp; Vision</span></div>
           <h3>Extraction Workbench</h3>
           <p class="sum">Human-in-the-loop review for AI-extracted invoices and forms. Browser OCR and LLM schema extraction run in parallel, then converge on a review rail where every value is checked against the page.</p>
           <p class="trace">ocr ∥ markitdown → groq → locate → status → review</p>
@@ -575,7 +564,7 @@ p{margin:0}
         </article>
 
         <article class="card" data-cat="doc" id="cs-pest">
-          <div class="card-top"><span class="card-num">03</span><span class="tag">Document &amp; Vision</span></div>
+          <div class="card-top"><span class="tag">Document &amp; Vision</span></div>
           <h3>Pest Identification</h3>
           <p class="sum">Crop-damage diagnosis from a phone photo: colour-agnostic background removal, content-aware crops, k-NN plus vision-LLM attributes, and a confidence gate that says “unidentified” rather than guess.</p>
           <p class="trace">rembg → 5-crop → k-NN + vision → gate³ → dx | review</p>
@@ -587,7 +576,7 @@ p{margin:0}
         </article>
 
         <article class="card" data-cat="ai" id="cs-hrms">
-          <div class="card-top"><span class="card-num">04</span><span class="tag">Enterprise AI</span></div>
+          <div class="card-top"><span class="tag">Enterprise AI</span></div>
           <h3>HRMS Agent</h3>
           <p class="sum">Permission-aware chat over an existing HRMS: fail-closed permission fetch, per-user tool assembly, a bounded LangGraph loop, and an explicit confirmation gate before any state change.</p>
           <p class="trace">perms (fail-closed) → tools → loop ≤ 4 → confirm → act</p>
@@ -599,7 +588,7 @@ p{margin:0}
         </article>
 
         <article class="card" data-cat="doc" id="cs-tender">
-          <div class="card-top"><span class="card-num">05</span><span class="tag">Document &amp; Vision</span></div>
+          <div class="card-top"><span class="tag">Document &amp; Vision</span></div>
           <h3>Tender Processing</h3>
           <p class="sum">Eligibility screening for public-sector tenders: recursive unzip, budgeted local OCR, per-tender Pinecone namespaces, hybrid retrieval, and verdict guards that never pass an incomplete read as eligible.</p>
           <p class="trace">unzip → ocr (budget) → namespace → hybrid → guards</p>
@@ -611,7 +600,7 @@ p{margin:0}
         </article>
 
         <article class="card" data-cat="data" id="cs-pms">
-          <div class="card-top"><span class="card-num">06</span><span class="tag">Data &amp; Logs</span></div>
+          <div class="card-top"><span class="tag">Data &amp; Logs</span></div>
           <h3>Project Management System</h3>
           <p class="sum">Version control and audit for MS Project schedules: gated intake with ClamAV, MPXJ parsing, immutable gzip snapshots, Unique-ID task diffs, and in-browser Gantt editing with MS Project-style recalculation.</p>
           <p class="trace">clamav → mpxj → snapshot → diff (uid) → gantt</p>
@@ -623,7 +612,7 @@ p{margin:0}
         </article>
 
         <article class="card" data-cat="data" id="cs-logparser">
-          <div class="card-top"><span class="card-num">07</span><span class="tag">Data &amp; Logs</span></div>
+          <div class="card-top"><span class="tag">Data &amp; Logs</span></div>
           <h3>Log-Parser</h3>
           <p class="sum">Plain-English questions over millions of syslog rows. A lazy Polars engine runs deterministic error, anomaly and outage detection; Ollama adds root-cause analysis, with a deterministic fallback for every step.</p>
           <p class="trace">plan → polars (lazy) → detect → rca | fallback → report</p>
@@ -635,7 +624,7 @@ p{margin:0}
         </article>
 
         <article class="card" data-cat="ai" id="cs-researcher">
-          <div class="card-top"><span class="card-num">08</span><span class="tag">Enterprise AI</span></div>
+          <div class="card-top"><span class="tag">Enterprise AI</span></div>
           <h3>Researcher</h3>
           <p class="sum">A multi-agent engine that designs a fresh team of 2–5 specialists per task, routes work with a LangGraph supervisor across skill-matched models, and streams every step live over SSE.</p>
           <p class="trace">design team → supervisor ⇄ agents → finalize → sse</p>
@@ -647,7 +636,7 @@ p{margin:0}
         </article>
 
         <article class="card" data-cat="ai" id="cs-sol">
-          <div class="card-top"><span class="card-num">09</span><span class="tag">Enterprise AI</span></div>
+          <div class="card-top"><span class="tag">Enterprise AI</span></div>
           <h3>SOL AI Platform</h3>
           <p class="sum">A healthcare conversational engine delivering 24×7 AI-assisted support, built on Django REST services and locally hosted Ollama models.</p>
           <p class="trace">chat → django api → context → ollama → reply</p>
@@ -665,42 +654,42 @@ p{margin:0}
         </div>
         <div class="grid-builds">
           <article class="card build" data-cat="oss" id="cs-shortlister">
-            <div class="card-top"><span class="card-num">10</span><span class="tag">Open-Source</span></div>
-            <h3>Shortlister</h3>
+            <div class="card-top"><span class="tag">Open-Source</span></div>
+            <h4>Shortlister</h4>
             <p class="sum">Freelance bid assistant: ranks the ten easiest gigs and drafts versioned proposals with a Groq Pitch Writer agent.</p>
             <ul class="chips" aria-label="Key technologies"><li>Python</li><li>Groq</li><li>Playwright</li></ul>
             <div class="card-actions">
-              <button class="btn btn-sm btn-inspect" type="button" data-case="shortlister" aria-haspopup="dialog" aria-label="Inspect Architecture: Shortlister">Inspect</button>
+              <button class="btn btn-sm btn-inspect" type="button" data-case="shortlister" aria-haspopup="dialog" aria-label="Inspect Architecture: Shortlister"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M6 9v2.5h12V9M12 11.5V15"/></svg>Inspect</button>
               <a class="link-ext" href="https://github.com/Aminul1993/Shortlister" target="_blank" rel="noopener">Repo<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg></a>
             </div>
           </article>
           <article class="card build" data-cat="oss" id="cs-poster">
-            <div class="card-top"><span class="card-num">11</span><span class="tag">Open-Source</span></div>
-            <h3>Poster</h3>
+            <div class="card-top"><span class="tag">Open-Source</span></div>
+            <h4>Poster</h4>
             <p class="sum">Vision-assisted social scheduler: pluggable vision models draft captions and hashtags, then posts publish via Meta’s Graph API.</p>
             <ul class="chips" aria-label="Key technologies"><li>Flask</li><li>Vision LLMs</li><li>Graph API</li></ul>
             <div class="card-actions">
-              <button class="btn btn-sm btn-inspect" type="button" data-case="poster" aria-haspopup="dialog" aria-label="Inspect Architecture: Poster">Inspect</button>
+              <button class="btn btn-sm btn-inspect" type="button" data-case="poster" aria-haspopup="dialog" aria-label="Inspect Architecture: Poster"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M6 9v2.5h12V9M12 11.5V15"/></svg>Inspect</button>
               <a class="link-ext" href="https://github.com/Aminul1993/Poster" target="_blank" rel="noopener">Repo<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg></a>
             </div>
           </article>
           <article class="card build" data-cat="oss" id="cs-deen">
-            <div class="card-top"><span class="card-num">12</span><span class="tag">Open-Source</span></div>
-            <h3>Deen</h3>
+            <div class="card-top"><span class="tag">Open-Source</span></div>
+            <h4>Deen</h4>
             <p class="sum">Multilingual RAG knowledge tool in English, Bengali and Arabic, citing every claim with its source and hadith grade.</p>
             <ul class="chips" aria-label="Key technologies"><li>FastAPI</li><li>Pinecone</li><li>Groq</li></ul>
             <div class="card-actions">
-              <button class="btn btn-sm btn-inspect" type="button" data-case="deen" aria-haspopup="dialog" aria-label="Inspect Architecture: Deen">Inspect</button>
+              <button class="btn btn-sm btn-inspect" type="button" data-case="deen" aria-haspopup="dialog" aria-label="Inspect Architecture: Deen"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M6 9v2.5h12V9M12 11.5V15"/></svg>Inspect</button>
               <a class="link-ext" href="https://github.com/Aminul1993/Deen" target="_blank" rel="noopener">Repo<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg></a>
             </div>
           </article>
           <article class="card build" data-cat="oss" id="cs-aethoria">
-            <div class="card-top"><span class="card-num">13</span><span class="tag">Game</span></div>
-            <h3>Aethoria</h3>
+            <div class="card-top"><span class="tag">Game</span></div>
+            <h4>Aethoria</h4>
             <p class="sum">Zero-dependency real-time strategy game on HTML5 Canvas: procedural maps, AI opponent, fog of war and A* pathfinding.</p>
             <ul class="chips" aria-label="Key technologies"><li>Canvas 2D</li><li>Web Audio</li><li>A*</li></ul>
             <div class="card-actions">
-              <button class="btn btn-sm btn-inspect" type="button" data-case="aethoria" aria-haspopup="dialog" aria-label="Inspect Architecture: Aethoria">Inspect</button>
+              <button class="btn btn-sm btn-inspect" type="button" data-case="aethoria" aria-haspopup="dialog" aria-label="Inspect Architecture: Aethoria"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M6 9v2.5h12V9M12 11.5V15"/></svg>Inspect</button>
               <a class="link-ext" href="https://aminul1993.github.io/Aethoria/" target="_blank" rel="noopener">Play<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg></a>
               <a class="link-ext" href="https://github.com/Aminul1993/Aethoria" target="_blank" rel="noopener">Repo<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg></a>
             </div>
@@ -715,24 +704,19 @@ p{margin:0}
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="kicker">03 · Resume / CV</p>
           <h2 id="resume-title">A decade of enterprise engineering, on two pages.</h2>
         </div>
         <p class="section-lede">The printable resume is generated from this page: profile, experience summary, core skills and key case studies, laid out on a clean white background.</p>
       </div>
 
       <div class="resume-card">
-        <div class="resume-stat">
-          <span class="big">10<span>+</span></span>
-          <span class="cap">Years of software engineering</span>
-        </div>
         <div class="resume-body">
           <h3>Senior Software Engineer · enterprise architecture &amp; applied AI</h3>
           <p>I design systems that sit on top of real systems of record (project controls, HR, healthcare, procurement) and make them easier to use without making them less safe. My focus is architecture: permission boundaries, data flow, failure modes, and where a human needs to stay in the loop.</p>
           <dl class="facts">
-            <div><dt>Focus</dt><dd>Enterprise systems · data platforms · applied AI</dd></div>
-            <div><dt>Domains</dt><dd>Construction &amp; project controls · HR · healthcare · agriculture · public procurement · IT operations</dd></div>
-            <div><dt>Core stack</dt><dd>Python · FastAPI · Django · LangGraph · PostgreSQL / pgvector · Docker</dd></div>
+            <div><dt>Focus</dt><dd>Enterprise systems&nbsp;· data platforms&nbsp;· applied AI</dd></div>
+            <div><dt>Domains</dt><dd>Construction &amp; project controls&nbsp;· HR&nbsp;· healthcare&nbsp;· agriculture&nbsp;· public procurement&nbsp;· IT operations</dd></div>
+            <div><dt>Core stack</dt><dd>Python&nbsp;· FastAPI&nbsp;· Django&nbsp;· LangGraph&nbsp;· PostgreSQL&nbsp;/&nbsp;pgvector&nbsp;· Docker</dd></div>
           </dl>
         </div>
         <div class="resume-actions">
@@ -765,7 +749,6 @@ p{margin:0}
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="kicker">04 · Contact</p>
           <h2 id="contact-title">Have a workflow that should run itself?</h2>
         </div>
         <p class="section-lede">I’m always glad to talk about enterprise AI, document pipelines, data platforms, or a system that needs to become dependable.</p>
@@ -819,7 +802,7 @@ p{margin:0}
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>© <span data-year>2026</span> Aminul Islam. Hosted on <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>, built as a single HTML file with no frameworks and no build step.</p>
-    <a href="#top">Back to top ↑</a>
+    <a class="to-top" href="#top">Back to top<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
   </div>
 </footer>
 
@@ -827,8 +810,8 @@ p{margin:0}
 <dialog class="modal" id="case-modal" aria-labelledby="m-title" aria-describedby="m-summary">
   <header class="modal-head">
     <div>
-      <p class="modal-kicker" id="m-kicker"></p>
       <h2 id="m-title"></h2>
+      <p class="modal-meta"><span class="tag" id="m-meta"></span></p>
       <p class="modal-summary" id="m-summary"></p>
     </div>
     <button class="icon-btn" type="button" data-close aria-label="Close case study" autofocus>
@@ -836,12 +819,9 @@ p{margin:0}
     </button>
   </header>
   <div class="modal-body">
-    <section aria-labelledby="m-arch">
+    <section aria-labelledby="m-dg-title">
       <div class="arch-head">
-        <div>
-          <h3 class="sub-h" id="m-arch">Pipeline architecture</h3>
-          <p class="arch-title" id="m-dg-title"></p>
-        </div>
+        <h3 class="arch-title" id="m-dg-title"></h3>
         <ul class="legend" aria-label="Diagram legend">
           <li><svg viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="1" width="20" height="12" rx="6" fill="#151b23" stroke="#94a3b8"/></svg>Input / output</li>
           <li><svg viewBox="0 0 22 14" aria-hidden="true"><rect x="1" y="1" width="20" height="12" rx="2.5" fill="#0f1c1b" stroke="#5eead4"/></svg>Process</li>
@@ -977,7 +957,7 @@ const GH = 'https://github.com/Aminul1993/';
 
 const CASES = {
   'ai-search': {
-    n: '01', kind: 'Case study', cat: 'Enterprise AI', title: 'AI Search Assistant',
+    kind: 'Case study', cat: 'Enterprise AI', title: 'AI Search Assistant',
     summary: 'A conversational layer over a multi-module enterprise project management system. Every question is classified and routed to a self-correcting SQL agent, permission-filtered navigation, or session recall.',
     problem: 'Enterprise users lost time hunting for information spread across modules. Before the assistant they had to:',
     pains: ['Locate data scattered across many modules and menus', 'Work out which screen or workflow handles a task', 'Pull live project figures without a custom report', 'Learn how modules relate, which slowed onboarding'],
@@ -1003,7 +983,7 @@ const CASES = {
   },
 
   'extraction': {
-    n: '02', kind: 'Case study', cat: 'Document & Vision', title: 'Extraction Workbench',
+    kind: 'Case study', cat: 'Document & Vision', title: 'Extraction Workbench',
     summary: 'A human-in-the-loop review tool for AI-extracted document data: an LLM maps each invoice or form onto a reference schema, every value is checked against the page, and the verified record is posted back to the host application.',
     problem: 'Invoices, purchase orders, vendor documents and image-based forms arrive in endless layouts. Template OCR breaks on:',
     pains: ['Variable layouts and shifting field positions', 'Poor scans and phone photos', 'Missing or inconsistent labels', 'LLM output that can’t be trusted without fast, per-value verification'],
@@ -1028,7 +1008,7 @@ const CASES = {
   },
 
   'pest': {
-    n: '03', kind: 'Case study', cat: 'Document & Vision', title: 'Pest Identification Platform',
+    kind: 'Case study', cat: 'Document & Vision', title: 'Pest Identification Platform',
     summary: 'A multimodal diagnostic platform: field users photograph crop damage and receive a structured, expert-grade pest or disease diagnosis in seconds, or an honest “unidentified” routed to an expert.',
     problem: 'Crop-protection expertise is scarce and centralised in a few agronomists, so diagnosis waits on expert availability. Field photos also defeat naïve matching:',
     pains: ['Arbitrary angles, variable light and unmarked diagnostic regions', 'Whole-image similarity diluted by soil, hands and background', 'Existing tools that only work by exact catalogue or filename lookup'],
@@ -1053,7 +1033,7 @@ const CASES = {
   },
 
   'hrms': {
-    n: '04', kind: 'Case study', cat: 'Enterprise AI', title: 'HRMS Agent',
+    kind: 'Case study', cat: 'Enterprise AI', title: 'HRMS Agent',
     summary: 'A permission-aware conversational layer over an existing HRMS. Employees check leave balances, apply for leave and review team attendance in plain language, and HRMS stays the only system of record.',
     problem: 'Routine HR tasks meant navigating multi-step forms, and the HRMS had no conversational access path. Any new layer had to:',
     pains: ['Avoid becoming a second source of truth for HR data', 'Respect individually-permissioned (not role-based) access exactly', 'Fit into the existing Angular front end without a second login'],
@@ -1079,7 +1059,7 @@ const CASES = {
   },
 
   'tender': {
-    n: '05', kind: 'Case study', cat: 'Document & Vision', title: 'Tender Processing',
+    kind: 'Case study', cat: 'Document & Vision', title: 'Tender Processing',
     summary: 'AI eligibility screening for a contractor’s bid team. Every document in a public-sector tender is read and indexed, the company is checked criterion by criterion, and every verdict shows its working.',
     problem: 'Each tender arrives as a zip of NITs, annexures, BOQs and corrigenda, often scanned and nested, with the eligibility criteria buried inside. Screening meant:',
     pains: ['Reading hundreds of pages per tender, including scans', 'Working out thresholds in mixed units (crore, lakh, rupees)', 'Comparing every requirement with company figures, alone and as JV lead', 'Accepting that a wrong “not eligible” silently loses a real opportunity'],
@@ -1105,7 +1085,7 @@ const CASES = {
   },
 
   'pms': {
-    n: '06', kind: 'Case study', cat: 'Data & Logs', title: 'Project Management System',
+    kind: 'Case study', cat: 'Data & Logs', title: 'Project Management System',
     summary: 'Version control, comparison and audit for a construction contractor’s Microsoft Project schedules. Every revision is filed as an immutable version, any two compare task by task, and schedules open in the browser with no MS Project licence.',
     problem: 'Construction programmes are re-issued constantly, but on a shared drive every revision is just a file:',
     pains: ['Revisions overwritten or lost, with no official register', 'Finding what moved between revisions means comparing by eye', 'Opening a schedule needs an MS Project licence and desktop install', 'No record of who uploaded, restored or changed what, or when'],
@@ -1131,7 +1111,7 @@ const CASES = {
   },
 
   'logparser': {
-    n: '07', kind: 'Case study', cat: 'Data & Logs', title: 'Log-Parser',
+    kind: 'Case study', cat: 'Data & Logs', title: 'Log-Parser',
     summary: 'Raw syslog turned into incidents, root causes and recommended actions. Operators ask in plain English and a LangGraph workflow of specialist agents answers over millions of records stored as Parquet.',
     problem: 'Infrastructure teams generate millions of syslog lines. Dashboards show what happened but not why, and LLM-only tools can neither hold millions of rows nor repeat their answers. Finding the signal meant:',
     pains: ['Searching high-volume unstructured text by hand', 'Correlating errors, restarts and outages across hosts', 'Telling scheduled spikes apart from genuine anomalies', 'Reconstructing root cause after the incident is over'],
@@ -1157,7 +1137,7 @@ const CASES = {
   },
 
   'researcher': {
-    n: '08', kind: 'Case study', cat: 'Enterprise AI', title: 'Researcher',
+    kind: 'Case study', cat: 'Enterprise AI', title: 'Researcher',
     summary: 'A dynamic multi-agent research engine that designs a new team of specialist agents for every task. A supervisor routes the work, a finalizer merges the contributions, and every step streams live to the browser.',
     problem: 'Single-prompt assistants handle complex, multi-step work poorly:',
     pains: ['One generalist prompt can’t plan, research, code and review equally well', 'Hard-coded pipelines don’t adapt to the shape of each task', 'Long agent runs are a black box with no visible progress', 'Unbounded loops run up cost and may never answer'],
@@ -1182,7 +1162,7 @@ const CASES = {
   },
 
   'sol': {
-    n: '09', kind: 'Case study', cat: 'Enterprise AI', title: 'SOL AI Platform',
+    kind: 'Case study', cat: 'Enterprise AI', title: 'SOL AI Platform',
     summary: 'A digital healthcare platform with an always-available conversational assistant, integrating locally hosted LLMs into a healthcare-oriented workflow to improve engagement and accessibility.',
     problem: 'The platform needed responsive, always-on support for its users without a person behind every conversation. The objectives:',
     pains: ['Deliver 24×7 AI-driven assistance', 'Improve digital engagement', 'Provide responsive, context-aware conversations', 'Stay modular so new AI capabilities can be added later'],
@@ -1204,7 +1184,7 @@ const CASES = {
   },
 
   'shortlister': {
-    n: '10', kind: 'Side build', cat: 'Open-Source', title: 'Shortlister',
+    kind: 'Side build', cat: 'Open-Source', title: 'Shortlister',
     summary: 'A freelance gig scout and proposal assistant: it ranks the ten easiest beginner-friendly web gigs and drafts versioned proposals with a Groq-powered Pitch Writer agent.',
     problem: 'Finding winnable gigs and writing a tailored proposal for each is slow, repetitive work for new freelancers.',
     pains: [],
@@ -1225,7 +1205,7 @@ const CASES = {
   },
 
   'poster': {
-    n: '11', kind: 'Side build', cat: 'Open-Source', title: 'Poster',
+    kind: 'Side build', cat: 'Open-Source', title: 'Poster',
     summary: 'A self-hosted social media scheduler for Facebook Pages and Instagram, with a pluggable vision-model layer that drafts each post from its image.',
     problem: 'Keeping Facebook Pages and Instagram fed with well-captioned posts on a schedule is manual, repetitive work.',
     pains: [],
@@ -1246,7 +1226,7 @@ const CASES = {
   },
 
   'deen': {
-    n: '12', kind: 'Side build', cat: 'Open-Source', title: 'Deen',
+    kind: 'Side build', cat: 'Open-Source', title: 'Deen',
     summary: 'A multilingual Islamic knowledge assistant in English, Bengali and Arabic that answers from the Quran and Hadith with RAG and cites every claim.',
     problem: 'People looking for answers from the Quran and Hadith need sources they can verify, in their own language.',
     pains: [],
@@ -1267,7 +1247,7 @@ const CASES = {
   },
 
   'aethoria': {
-    n: '13', kind: 'Side build', cat: 'Game', title: 'Aethoria',
+    kind: 'Side build', cat: 'Game', title: 'Aethoria',
     summary: 'A zero-dependency real-time strategy game written as a single HTML file in plain JavaScript, with a hand-painted, animated Canvas 2D world.',
     problem: 'A constraint exercise: build a complete real-time strategy game with no engine, no libraries and no asset files.',
     pains: [],
@@ -1313,6 +1293,8 @@ const htmlEl = (tag, props, text) => {
 };
 const TYPE_NAME = { io: 'Input / output', proc: 'Process', llm: 'Model / LLM', gate: 'Gate / guard', store: 'Data store', human: 'Human review' };
 const TYPE_COLOR = { io: '#94a3b8', proc: '#5eead4', llm: '#c4b5fd', gate: '#fbbf24', store: '#7dd3fc', human: '#fda4af' };
+const CAT_KEY = { 'Enterprise AI': 'ai', 'Document & Vision': 'doc', 'Data & Logs': 'data', 'Open-Source': 'oss', 'Game': 'oss' };
+const EXT_ICON = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8m-6 0h6v6"/></svg>';
 
 /* ==========================================================================
    Diagram layout: ranks/lanes → coordinates. Geometry is computed on an
@@ -1693,7 +1675,9 @@ if ('ResizeObserver' in window) {
 
 function fillModal(c) {
   const side = c.kind !== 'Case study';
-  $('#m-kicker').textContent = `${c.kind} ${c.n} · ${c.cat}`;
+  const meta = $('#m-meta');
+  meta.textContent = `${c.cat} · ${c.kind}`;
+  meta.dataset.cat = CAT_KEY[c.cat] || 'ai';
   $('#m-title').textContent = c.title;
   $('#m-summary').textContent = c.summary;
   $('#m-dg-title').textContent = c.diagram.title;
@@ -1705,7 +1689,8 @@ function fillModal(c) {
   $('#m-impact').replaceChildren(...c.impact.map(p => htmlEl('li', null, p)));
   $('#m-stack').replaceChildren(...c.stack.map(p => htmlEl('li', null, p)));
   const links = c.links.map(([label, href], i) => {
-    const a = htmlEl('a', { className: 'btn btn-sm' + (i === 0 ? ' btn-inspect' : ''), href, target: '_blank', rel: 'noopener' }, label + ' ↗');
+    const a = htmlEl('a', { className: 'btn btn-sm' + (i === 0 ? ' btn-inspect' : ''), href, target: '_blank', rel: 'noopener' }, label);
+    a.insertAdjacentHTML('beforeend', EXT_ICON);
     return a;
   });
   if (!links.length) links.push(htmlEl('p', { className: 'note' }, 'Internal client project: no public repository or write-up.'));
@@ -1838,16 +1823,24 @@ async function copyText(text) {
   ta.remove();
   return ok;
 }
+const COPY_KEY = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘C' : 'Ctrl+C';
 $$('[data-copy]').forEach(btn => {
   const label = $('.copy-label', btn), status = $('#copy-status');
+  const source = $('.email-link');
   let timer = 0;
   btn.addEventListener('click', async () => {
     const ok = await copyText(btn.dataset.copy);
     btn.classList.toggle('copied', ok);
-    label.textContent = ok ? 'Copied!' : 'Press Ctrl+C';
-    status.textContent = ok ? 'Email address copied to clipboard.' : 'Copy failed. Select the address and copy it manually.';
+    if (!ok && source) {                 // leave the address selected so the shortcut works
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const sel = window.getSelection();
+      sel.removeAllRanges(); sel.addRange(range);
+    }
+    label.textContent = ok ? 'Copied!' : `Press ${COPY_KEY}`;
+    status.textContent = ok ? 'Email address copied to clipboard.' : `Copy failed. The address is selected: press ${COPY_KEY} to copy it.`;
     clearTimeout(timer);
-    timer = setTimeout(() => { btn.classList.remove('copied'); label.textContent = 'Copy'; status.textContent = ''; }, 2400);
+    timer = setTimeout(() => { btn.classList.remove('copied'); label.textContent = 'Copy'; status.textContent = ''; }, ok ? 2400 : 6000);
   });
 });
 
